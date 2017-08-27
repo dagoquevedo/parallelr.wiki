@@ -10,7 +10,7 @@ Los objetivo principal de esta práctica es el análisis sistemático de las dif
 
 ## Condiciones experimentales
 ### Diseño experimental
-La operación a evaluar durante el experimento es la determinación de si un número entero dado, es o no un número primo. El algoritmo base es el siguiente [3]:
+La operación a evaluar durante el experimento es la determinación de si un número entero dado, es o no un número primo. El algoritmo base codificado en R es el siguiente [3]:
 
 ```
 is_prime = function(n) {
@@ -50,7 +50,7 @@ donde <a href="https://www.codecogs.com/eqnedit.php?latex=a" target="_blank"><im
 | D   | Aleatorio               |
 | E   | Aleatorio               |
 
-El experimento consiste en analizar con el algoritmo de número de primos cada conjunto, variando en cada ejecución el número de núcleos habilitados para el <i>cluster</i>. Se realizan 30 repeticiones del experimento. 
+El experimento consiste en determinar para cada número entero en el orden de cada conjunto si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados para el <i>cluster</i>. Se realizan 30 repeticiones del experimento. 
 
 ### Computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 4 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` que incluye la función `foreach`, la cual permite la ejecución paralela de procesos a partir de la declaración de un <i>cluster</i> con <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos activos.
