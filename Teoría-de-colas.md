@@ -1,15 +1,15 @@
 ## Introducción
 La teoría de colas es una área las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y ordenamiento de las tareas a un determinado de núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), siendo su particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
 
-## Objetivos
+## Objetivo
 Los objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y número núcleos disponibles. En específico: 
 
 1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos asignados al <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
 
 2. Diseñar una prueba estadísticas para determinar: (a) si las diferencias observadas entre los ordenamiento de las tareas son significativas; (b) si las diferencias observadas entre el número de núcleos asignados al </i>cluster</i> son significativas.
 
-## Condiciones experimentales
-### Diseño experimental
+## Experimento
+### Condiciones experimentales
 La operación a evaluar durante el experimento es la determinación de si un número entero dado, es o no un número primo. El algoritmo base codificado en R es el siguiente [3]:
 
 ```
@@ -50,49 +50,50 @@ donde <a href="https://www.codecogs.com/eqnedit.php?latex=a" target="_blank"><im
 | D   | Aleatorio               |
 | E   | Aleatorio               |
 
-El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i>. Se realizan 30 repeticiones del experimento. Por ejecución se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
+El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i>. Se realizan 30 repeticiones del experimento. Por ejecución, se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
 
-### Computacionales
+### Condiciones computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 4 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` que incluye la función `foreach`, la cual permite la ejecución paralela de procesos a partir de la declaración de un <i>cluster</i> con <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos activos.
 
-## Resultados
-La Figura 1 representa el resultado de la ejecución con 30 repeticiones divido por número de núcleos disponibles. La tendencia que se muestra es la de un decrecimiento en los tiempo de computo conforme se incrementa el número de núcleos disponibles, siendo esta tendencia menor entre el incremento de 3 a 4.
+### Resultados
+La Figura 1 representa el resultado de la ejecución con 30 repeticiones divido por número de núcleos disponibles. La tendencia que se muestra es la de un decrecimiento en los tiempo de computo conforme se incrementa el número de núcleos disponibles en el <i>cluster</i>, siendo esta tendencia menor entre el incremento de 3 a 4.
 
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
   <b>Figura 1.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
 </p>
 
-Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2 despliega una comparación del tiempo sólo en función del número de núcleos. Se logra apreciar nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas.
+Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2(a) despliega una comparación del tiempo en función del número de núcleos habilitados. Se aprecia nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas. La Figura 2(b) despliega una comparación del tiempo en función de los conjuntos de prueba. Se logra apreciar que el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
  
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_C.png"/><br>
   <b>Figura 2.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
 </p>
 
-La Figura 3 despliega una comparación global del tiempo sólo en función de los conjuntos de prueba. Se logra apreciar que el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
-
-<p align="center">
-  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_D.png"/><br>
-  <b>Figura 3.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
-</p>
-
+La Figura 3 muestra la actividad de los núcleos durante la ejecución de la experimentación. La lectura de las estadísticas del CPU fue posible usando el comando en Linux `mpstat`. Conforme se agregar más núcleos al <i>cluster</i> la actividad del CPU se incrementa, pero logra mantener un aparente balanceo de cargas entre los núcleos habilitados.
 
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_B.gif"/><br>
-  <b>Figura 3.</b> Actividad durante la ejecución de los <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos en el <i>cluster</i>.
+  <b>Figura 3.</b> Actividad de los núcleos del CPU durante la ejecución del experimento.
 </p>
 
-Para confirmar las conclusiones del análisis gráfico se procede a realizar un estadístico, formulando las siguientes hipótesis alternativas, <a href="https://www.codecogs.com/eqnedit.php?latex=H_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a>: El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a>: El ordenamiento del conjunto de números enteros tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por utilizar la prueba no paramétrica de Kruskal-Wallis [3]. Se establece un nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5%" title="\alpha = 5%" /></a>. 
+Para confirmar las conclusiones del análisis gráfico se procede a realizar un estadístico, formulando las siguientes hipótesis alternativas, <a href="https://www.codecogs.com/eqnedit.php?latex=H_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a>: El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a>: El ordenamiento del conjunto de números enteros tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por utilizar la prueba no paramétrica de Kruskal-Wallis [3]. Se establece un nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5%" title="\alpha = 5%" /></a>. Por lo anterior, los resultados estadísticos confirman el análisis gráfico del experimento.
 
 | Hipótesis | <i>p</i>-value |
 | :---:  | :--- |
 | <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> | 2.45e-16 |
 | <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> | 0.931745 |
 
-El caso de la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> el <i>p</i>-value que se obtiene es lo suficientemente pequeño, al nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>, por lo que se rechaza la hipótesis nula y se aceptan las hipótesis alternativa. Por el contrario la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> se rechaza, al obtener un valor de <i>p</i>-value al obtener un valor de significancia mayor a <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>.
+El caso de la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> el <i>p</i>-value que se obtiene es lo suficientemente pequeño, al nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>, por lo que se rechaza la hipótesis nula y se aceptan las hipótesis alternativa. Por el contrario la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> se rechaza, al obtener un valor de <i>p</i>-value mayor al nivel de significancia.
 
 ## Conclusiones
+
+A partir de la evidencia empírica y estadística discutida en los resultados del experimento, se puede concluir lo siguiente:
+
+1. El número de núcleos habilitados en el <i>cluster</i> afecta de manera positiva en el tiempo de procesamiento de las tareas. Esto tiene perfecto sentido en una instancia con procesador multinúcleo dado que los trabajos se asignan entre el número de núcleos habilitados, por lo cual el CPU realiza un balanceo de carga. Una vez asignadas las tareas, cada núcleo ejecuta la actividad en un orden FIFO (<i>first in, first out</i>), este aspecto queda en evidencia en la Figura 1, notesé el escenario de un sólo núcleo habilitado, siendo este más lento en concretar las tareas.
+
+2. El ordenamiento de los conjuntos no tiene una afectación significativa en el tiempo de procesamiento de las tareas. El ligero aumento en el tiempo cuando el ordenamiento es descendente, es debido a que números más grandes se requiere un mayor orden de operaciones por el algoritmo `is_prime`, bloqueando por más tiempo el uso de los núcleos. Sin embargo la evidencia gráfica y estadística determina que tal afectación en el tiempo no logra ser lo suficientemente significativa.
+
 #### Bibliografía
 1. S.K. Dhall y C.L. Liu, On a Real-Time Scheduling Problem, <i>Operations Research</i>, 26:127-140, 1978.
 2. A. Burchard, J. Liebeherr, Y. Oh, S.H. Son. New Strategies for Assigning Real-Time Tasks to Multiprocessor. <i>Systems IEEE Transactions on Computers</i>, 44(12):1429-1442, 1995.
