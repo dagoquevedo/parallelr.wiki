@@ -1,0 +1,73 @@
+## Introducción
+La teoría de colas es una área las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y ordenamiento de las tareas a un determinado de núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), siendo su particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
+
+## Objetivos
+Los objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y número núcleos disponibles. En específico: 
+
+1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos asignados al <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
+
+2. Diseñar una prueba estadísticas para determinar: (a) si las diferencias observadas entre los ordenamiento de las tareas son significativas; (b) si las diferencias observadas entre el número de núcleos asignados al </i>cluster</i> son significativas.
+
+## Condiciones experimentales
+### Diseño experimental
+La operación a evaluar durante el experimento es la determinación de si un número entero dado, es o no un número primo. El algoritmo base es el siguiente [3]:
+
+```
+is_prime = function(n) {
+    if (n == 1 || n == 2) {
+    	return(T)
+    }
+    if (n %% 2 == 0) {
+    	return(F)
+    }
+    for (i in seq(3, max(3, ceiling(sqrt(n))), 2)) {
+        if ((n %% i) == 0) {
+            return(F)
+	}
+    }
+    return(T)
+}
+```
+Como puede analizarse el número de cálculos requeridos esta en función del valor entero <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a> a quien se intenta responder si es o no primo, para determinar la primalidad de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>, el mayor factor primo que se necesita no es mayor que <a href="https://www.codecogs.com/eqnedit.php?latex=\sqrt(n)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sqrt(n)" title="\sqrt(n)" /></a>, por lo cual el número de candidatos a factor primo es aproximadamente:
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{n}{\ln\sqrt(n)-1}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{n}{\ln\sqrt(n)-1}" title="\frac{n}{\ln\sqrt(n)-1}" /></a>
+</p>
+
+Esta expresión crece cada vez más lentamente en función de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>. Para el experimento, se establecen diferentes ordenamientos de números enteros, a partir de un conjunto ordenado inicial <a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}" title="\mathbb{Q}" /></a>, definido por:
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}=\left&space;\{a,\dots,&space;b&space;\right&space;\}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}=\left&space;\{a,\dots,&space;b&space;\right&space;\}" title="\mathbb{Q}=\left \{a,\dots, b \right \}" /></a>,
+</p>
+
+donde <a href="https://www.codecogs.com/eqnedit.php?latex=a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a" title="a" /></a> y <a href="https://www.codecogs.com/eqnedit.php?latex=b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?b" title="b" /></a> son el inicio y el final del conjunto ordenado respectivamente, y <a href="https://www.codecogs.com/eqnedit.php?latex=a,b>&space;0" target="_blank"><img src="https://latex.codecogs.com/gif.latex?a,b>&space;0" title="a,b> 0" /></a>, <a href="https://www.codecogs.com/eqnedit.php?latex=n\in\mathbb{Q}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n\in\mathbb{Q}" title="n\in\mathbb{Q}" /></a>. En este caso se utilizo una muestra a evaluar de 5,000 números enteros, entre los rangos 10,000 y 15,000 La siguiente tabla muestra los cinco conjuntos creados a partir de realizar variaciones en el ordenamiento del conjunto inicial <a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}" title="\mathbb{Q}" /></a>.
+
+| Conjunto| Ordenamiento        |
+| :---:   |     :---            |
+| A   | Ascendente              |
+| B   | Descendente             |
+| C   | Aleatorio               |
+| D   | Aleatorio               |
+| E   | Aleatorio               |
+
+El experimento consiste en analizar con el algoritmo de número de primos cada conjunto, variando en cada ejecución el número de núcleos habilitados para el <i>cluster</i>. Se realizan 30 repeticiones del experimento. 
+
+### Computacionales
+Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 4 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` que incluye la función `foreach`, la cual permite la ejecución paralela de procesos a partir de la declaración de un <i>cluster</i> con <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos activos.
+
+## Resultados
+<p align="center">
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/>
+  Resultado de la experimentación reflejando
+</p>
+
+<p align="center">
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_B.gif"/>
+</p>
+
+
+
+## Conclusiones
+#### Bibliografía
+1. S.K. Dhall y C.L. Liu, On a Real-Time Scheduling Problem, <i>Operations Research</i>, vol. 26, pp. 127-140, 1978.
+2. A. Burchard, J. Liebeherr, Y. Oh, S.H. Son. New Strategies for Assigning Real-Time Tasks to Multiprocessor. <i>Systems IEEE Transactions on Computers</i>, 44 (12) (1995), pp. 1429-1442
