@@ -60,14 +60,14 @@ La Figura 1 representa el resultado de la ejecución con 30 repeticiones divido 
 
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
-  <b>Figura 1.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
+  <b>Figura 1.</b> Variación de los núcleos disponibles en el <i>cluster</i> y el ordenamiento del conjunto.
 </p>
 
 Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2(a) despliega una comparación del tiempo en función del número de núcleos habilitados. Se aprecia nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas. La Figura 2(b) despliega una comparación del tiempo en función de los conjuntos de prueba, se aprecia como el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
  
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_C.png"/><br>
-  <b>Figura 2.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
+  <b>Figura 2.</b> Variación de los núcleos disponibles en el <i>cluster</i> y el ordenamiento del conjunto.
 </p>
 
 La Figura 3 muestra la actividad de los núcleos durante la ejecución de la experimentación. La lectura de las estadísticas del CPU fue posible usando el comando en Linux `mpstat`. Conforme se agregar más núcleos al <i>cluster</i> la actividad del CPU se incrementa, pero logra mantener un aparente balanceo de cargas entre los núcleos habilitados.
