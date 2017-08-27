@@ -50,28 +50,45 @@ donde <a href="https://www.codecogs.com/eqnedit.php?latex=a" target="_blank"><im
 | D   | Aleatorio               |
 | E   | Aleatorio               |
 
-El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i>. Se realizan 30 repeticiones del experimento. 
+El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i>. Se realizan 30 repeticiones del experimento. Por ejecución se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
 
 ### Computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 4 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` que incluye la función `foreach`, la cual permite la ejecución paralela de procesos a partir de la declaración de un <i>cluster</i> con <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos activos.
 
 ## Resultados
+La Figura 1 representa el resultado de la ejecución con 30 repeticiones divido por número de núcleos disponibles. La tendencia que se muestra es la de un decrecimiento en los tiempo de computo conforme se incrementa el número de núcleos disponibles, siendo esta tendencia menor entre el incremento de 3 a 4.
+
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
   <b>Figura 1.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
 </p>
 
+Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2 despliega una comparación del tiempo sólo en función del número de núcleos. Se logra apreciar nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas.
+ 
+<p align="center">
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_C.png"/><br>
+  <b>Figura 2.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
+</p>
+
+La Figura 3 despliega una comparación global del tiempo sólo en función de los conjuntos de prueba. Se logra apreciar que el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
+
+<p align="center">
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_D.png"/><br>
+  <b>Figura 3.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
+</p>
+
+
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_B.gif"/><br>
-  <b>Figura 2.</b> Actividad durante la ejecución de los <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos en el <i>cluster</i>.
+  <b>Figura 3.</b> Actividad durante la ejecución de los <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos en el <i>cluster</i>.
 </p>
 
 Para confirmar las conclusiones del análisis gráfico se procede a realizar un estadístico, formulando las siguientes hipótesis alternativas, <a href="https://www.codecogs.com/eqnedit.php?latex=H_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a>: El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a>: El ordenamiento del conjunto de números enteros tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por utilizar la prueba no paramétrica de Kruskal-Wallis [3]. Se establece un nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5%" title="\alpha = 5%" /></a>. 
 
 | Hipótesis | <i>p</i>-value |
 | :---:  | :--- |
-| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> | 0.931745 |
-| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> | 2.45e-16 |
+| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> | 2.45e-16 |
+| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> | 0.931745 |
 
 El caso de la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> el <i>p</i>-value que se obtiene es lo suficientemente pequeño, al nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>, por lo que se rechaza la hipótesis nula y se aceptan las hipótesis alternativa. Por el contrario la hipótesis <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> se rechaza, al obtener un valor de <i>p</i>-value al obtener un valor de significancia mayor a <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>.
 
