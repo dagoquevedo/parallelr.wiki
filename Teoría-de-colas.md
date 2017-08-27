@@ -2,7 +2,7 @@
 La teoría de colas es una área las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado de núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), siendo una particularidad la de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
 
 ## Objetivo
-Los objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y número núcleos disponibles. En específico: 
+Los objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
 
 1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos asignados al <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
 
