@@ -57,17 +57,26 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 ## Resultados
 <p align="center">
-  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/>
-  Resultado de la experimentación reflejando
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
+  <b>Figura 1.</b> Resultado de la ejecución realizando la variación de los núcleos disponibles en el <i>cluster</i>.
 </p>
 
 <p align="center">
-  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_B.gif"/>
+  <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_B.gif"/><br>
+  <b>Figura 2.</b> Actividad durante la ejecución de los <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos en el <i>cluster</i>.
 </p>
 
+Para confirmar las conclusiones del análisis gráfico se procede a realizar un estadístico, formulando las siguientes hipótesis alternativas, <a href="https://www.codecogs.com/eqnedit.php?latex=H_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a>: El ordenamiento del conjunto de números naturales tiene un efecto significativo en el tiempo de computo. <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a>:  El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por utilizar la prueba no paramétrica de Kruskal-Wallis [3]. Se establece un nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5%" title="\alpha = 5%" /></a>. 
 
+| Hipótesis | <i>p</i>-value |
+| :---:  | :--- |
+| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_a" title="H_a" /></a> | 2.45e-16 |
+| <a href="https://www.codecogs.com/eqnedit.php?latex=H_b" target="_blank"><img src="https://latex.codecogs.com/gif.latex?H_b" title="H_b" /></a> | 2.45e-16 |
+
+El <i>p</i>-value que se obtiene en ambos análisis es lo suficientemente pequeño, al nivel de significancia <a href="https://www.codecogs.com/eqnedit.php?latex=\alpha&space;=&space;5\%" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\alpha&space;=&space;5\%" title="\alpha = 5\%" /></a>, por lo que se rechaza la hipótesis nula y se aceptan las hipótesis alternativa, es decir.
 
 ## Conclusiones
 #### Bibliografía
-1. S.K. Dhall y C.L. Liu, On a Real-Time Scheduling Problem, <i>Operations Research</i>, vol. 26, pp. 127-140, 1978.
-2. A. Burchard, J. Liebeherr, Y. Oh, S.H. Son. New Strategies for Assigning Real-Time Tasks to Multiprocessor. <i>Systems IEEE Transactions on Computers</i>, 44 (12) (1995), pp. 1429-1442
+1. S.K. Dhall y C.L. Liu, On a Real-Time Scheduling Problem, <i>Operations Research</i>, 26:127-140, 1978.
+2. A. Burchard, J. Liebeherr, Y. Oh, S.H. Son. New Strategies for Assigning Real-Time Tasks to Multiprocessor. <i>Systems IEEE Transactions on Computers</i>, 44(12):1429-1442, 1995.
+3. W.H. Kruskal y W.A. Wallis. Use of ranks in one-criterion variance analysis. <i>Journal of the American Statistical Association</i> 47(260): 583-621, 1952.
