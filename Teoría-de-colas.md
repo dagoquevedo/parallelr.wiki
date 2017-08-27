@@ -28,7 +28,7 @@ is_prime = function(n) {
     return(T)
 }
 ```
-Como puede analizarse el número de cálculos requeridos esta en función del valor entero <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a> a quien se intenta responder si es o no primo, para determinar la primalidad de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>, el mayor factor primo que se necesita no es mayor que <a href="https://www.codecogs.com/eqnedit.php?latex=\sqrt(n)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sqrt(n)" title="\sqrt(n)" /></a>, por lo cual el número de candidatos a factor primo es aproximadamente:
+Como puede analizarse el número de cálculos requeridos esta en función del numero entero <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a> a quien se intenta responder si es o no primo, para determinar la primalidad de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>, el mayor factor primo que se necesita no es mayor que <a href="https://www.codecogs.com/eqnedit.php?latex=\sqrt(n)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sqrt(n)" title="\sqrt(n)" /></a>, por lo cual el número de candidatos a factor primo es aproximadamente:
 
 <p align="center">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{n}{\ln\sqrt(n)-1}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{n}{\ln\sqrt(n)-1}" title="\frac{n}{\ln\sqrt(n)-1}" /></a>,
