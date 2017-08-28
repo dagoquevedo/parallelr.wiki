@@ -1,5 +1,5 @@
 ## Introducción
-La teoría de colas es una área de las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
+La teoría de colas es una área de las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[\[1,2\]](#bibliograf%C3%ADa).
 
 ## Objetivo
 El objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
@@ -10,7 +10,7 @@ El objetivo principal de esta práctica es el análisis sistemático de las dife
 
 ## Experimentación
 ### Condiciones experimentales
-La operación a evaluar es la determinación de si un número entero ![f1], es o no un número primo. El algoritmo base codificado en R es el siguiente [5]:
+La operación a evaluar es la determinación de si un número entero ![f1], es o no un número primo. El algoritmo base [\[5\]](#bibliograf%C3%ADa) codificado en R es el siguiente:
 
 ```
 is_prime = function(n) {
@@ -53,7 +53,7 @@ donde <img src="https://latex.codecogs.com/gif.latex?a"/> y <img src="https://la
 El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i> y realizando 30 repeticiones de la totalidad del experimento. En cada ejecución, se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
 
 ### Condiciones computacionales
-Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [4] que incluye la función `foreach`, la cual permite la ejecución paralela de los procesos a partir de la declaración de un <i>cluster</i> con <img src="https://latex.codecogs.com/gif.latex?k"/> núcleos activos.
+Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach`, la cual permite la ejecución paralela de los procesos a partir de la declaración de un <i>cluster</i> con <img src="https://latex.codecogs.com/gif.latex?k"/> núcleos activos.
 
 ### Resultados
 La Figura 1 representa el resultado de la ejecución con 30 repeticiones, divido por el número de núcleos disponibles. La tendencia que se muestra es la de un decrecimiento en los tiempo de computo conforme se incrementa el número de núcleos disponibles en el <i>cluster</i>, siendo esta tendencia menor entre el incremento de 3 a 4.
@@ -77,7 +77,7 @@ La Figura 3 muestra la actividad de los núcleos durante la ejecución de la exp
   <b>Figura 3.</b> Actividad de los núcleos del CPU durante la ejecución del experimento.
 </p>
 
-Para confirmar las conclusiones del análisis gráfico se procede a realizar un análisis estadístico, formulando las siguientes hipótesis alternativas, ![f4]: El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. ![f5]: El ordenamiento del conjunto de números enteros tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por usar una prueba no paramétrica de Kruskal-Wallis [3]. Se establece un nivel de significancia ![f6]. La siguiente tabla muestra el resultado de este análisis.
+Para confirmar las conclusiones del análisis gráfico se procede a realizar un análisis estadístico, formulando las siguientes hipótesis alternativas, ![f4]: El número de núcleos disponibles tiene un efecto significativo en el tiempo de computo. ![f5]: El ordenamiento del conjunto de números enteros tiene un efecto significativo en el tiempo de computo. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por usar una prueba no paramétrica de Kruskal-Wallis [\[3\]](#bibliograf%C3%ADa). Se establece un nivel de significancia ![f6]. La siguiente tabla muestra el resultado de este análisis.
 
 | Hipótesis | <i>p</i>-value |
 | :---:  | :--- |
