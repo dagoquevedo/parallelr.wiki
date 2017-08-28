@@ -1,5 +1,5 @@
 ## Introducción
-La teoría de colas es una área de las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
+La teoría de colas es una área de las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2]. [Link-name2](####Bibliografía)
 
 ## Objetivo
 El objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
@@ -96,9 +96,9 @@ A partir de la evidencia empírica y estadística mostrada en los resultados, se
 #### Bibliografía
 1. S.K. Dhall y C.L. Liu, On a Real-Time Scheduling Problem, <i>Operations Research</i>, 26:127-140, 1978.
 2. A. Burchard, J. Liebeherr, Y. Oh, S.H. Son. New Strategies for Assigning Real-Time Tasks to Multiprocessor. <i>Systems IEEE Transactions on Computers</i>, 44(12):1429-1442, 1995.
-3. W.H. Kruskal y W.A. Wallis. Use of ranks in one-criterion variance analysis. <i>Journal of the American Statistical Association</i> 47(260): 583-621, 1952.
+3. W.H. Kruskal y W.A. Wallis. Use of ranks in one-criterion variance analysis. <i>Journal of the American Statistical Association</i>, 47(260): 583-621, 1952.
 4. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, https://cran.r-project.org/web/packages/doParallel/doParallel.pdf.
-5. S.E. Schaeffer. Práctica 3: teoría de colas, <i>R paralelo: simulación & análisis de datos</i> http://elisa.dyndns-web.com/teaching/comp/par/p3.html.
+5. S.E. Schaeffer. Práctica 3: teoría de colas, <i>R paralelo: simulación & análisis de datos</i>, http://elisa.dyndns-web.com/teaching/comp/par/p3.html.
 
 [f1]: https://latex.codecogs.com/gif.latex?n
 [f2]: https://latex.codecogs.com/gif.latex?\sqrt&space;n
@@ -106,4 +106,3 @@ A partir de la evidencia empírica y estadística mostrada en los resultados, se
 [f4]: https://latex.codecogs.com/gif.latex?H_a
 [f5]: https://latex.codecogs.com/gif.latex?H_b
 [f6]: https://latex.codecogs.com/gif.latex?\alpha=5\\%
-
