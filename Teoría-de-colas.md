@@ -1,14 +1,14 @@
 ## Introducción
-La teoría de colas es una área las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
+La teoría de colas es una área de las matemáticas dentro de la investigación de operaciones que estudia el comportamiento de las líneas de espera. En el campo computacional de nuestro interés, se relaciona con la asignación y el ordenamiento de las tareas a un determinado núcleo del CPU de tal manera de minimizar el tiempo total de ejecución de las tareas, este problema de ordenamiento se denomina programación de tareas (<i>scheduling</i>), teniendo la particularidad de ser en tiempo real (<i>Real-time scheduling problem</i>)[1,2].
 
 ## Objetivo
-Los objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
+El objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
 
 1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos asignados al <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
 
 2. Diseñar una prueba estadísticas para determinar: (a) si las diferencias observadas entre el número de núcleos asignados al </i>cluster</i> son significativas; (b) si las diferencias observadas entre los ordenamiento de las tareas son significativas.
 
-## Experimento
+## Experimentación
 ### Condiciones experimentales
 La operación a evaluar es la determinación de si un número entero <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>, es o no un número primo. El algoritmo base codificado en R es el siguiente [5]:
 
@@ -34,7 +34,7 @@ Como puede deducirse, el número de operaciones requeridas esta en función del 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\frac{n}{\ln\sqrt(n)-1}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{n}{\ln\sqrt(n)-1}" title="\frac{n}{\ln\sqrt(n)-1}" /></a>,
 </p>
 
-esta expresión crece cada vez más lentamente en función de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>. Para el experimento, se establecen diferentes ordenamientos de números enteros, a partir de un conjunto ordenado inicial <a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}" title="\mathbb{Q}" /></a>, definido por:
+esta expresión crece cada vez más lentamente en función de <a href="https://www.codecogs.com/eqnedit.php?latex=n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n" title="n" /></a>. Para el experimento, se establecen diferentes ordenamientos de números enteros a partir de un conjunto ordenado inicial <a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}" title="\mathbb{Q}" /></a>, definido por:
 
 <p align="center">
 <a href="https://www.codecogs.com/eqnedit.php?latex=\mathbb{Q}=\left&space;\{a,\dots,&space;b&space;\right&space;\}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathbb{Q}=\left&space;\{a,\dots,&space;b&space;\right&space;\}" title="\mathbb{Q}=\left \{a,\dots, b \right \}" /></a>,
@@ -60,14 +60,14 @@ La Figura 1 representa el resultado de la ejecución con 30 repeticiones, divido
 
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
-  <b>Figura 1.</b> Variación de los núcleos disponibles en el <i>cluster</i> y el ordenamiento del conjunto.
+  <b>Figura 1.</b> Variación del tiempo en función de los núcleos disponibles y el ordenamiento del conjunto.
 </p>
 
 Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2(a) despliega una comparación del tiempo en función del número de núcleos habilitados. Se aprecia nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas. La Figura 2(b) despliega una comparación del tiempo en función de los conjuntos de prueba, se aprecia como el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
  
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_C.png"/><br>
-  <b>Figura 2.</b> Variación de los núcleos disponibles en el <i>cluster</i> y el ordenamiento del conjunto.
+  <b>Figura 2.</b> Variación del tiempo en función de los núcleos disponibles y el ordenamiento del conjunto.
 </p>
 
 La Figura 3 muestra la actividad de los núcleos durante la ejecución de la experimentación. La lectura de las estadísticas del CPU fue posible usando el comando `mpstat`. Conforme se agregan más núcleos al <i>cluster</i> la actividad del CPU se incrementa, pero logra mantener un balanceo de cargas entre los núcleos habilitados.
