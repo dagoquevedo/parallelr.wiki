@@ -4,9 +4,9 @@ La teoría de colas es una área de las matemáticas dentro de la investigación
 ## Objetivo
 El objetivo principal de esta práctica es el análisis sistemático de las diferencias en los tiempos de ejecución dada una ordenación de tareas y un número de núcleos disponibles. En específico: 
 
-1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos asignados al <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
+1. Analizar las diferencias en los tiempos de ejecución cuando varia el ordenamientos de las tareas y el número de núcleos habilitados en el <i>cluster</i>; argumentar con un sustento gráfico las posibles causas de estas diferencias.
 
-2. Diseñar una prueba estadísticas para determinar: (a) si las diferencias observadas entre el número de núcleos asignados al </i>cluster</i> son significativas; (b) si las diferencias observadas entre los ordenamiento de las tareas son significativas.
+2. Diseñar una prueba estadísticas para determinar: (a) si las diferencias observadas respecto al número de núcleos habilitados en el </i>cluster</i> son significativas; (b) si las diferencias observadas respecto los ordenamiento de las tareas son significativas.
 
 ## Experimentación
 ### Condiciones experimentales
@@ -50,7 +50,7 @@ donde <a href="https://www.codecogs.com/eqnedit.php?latex=a" target="_blank"><im
 | D   | Aleatorio               |
 | E   | Aleatorio               |
 
-El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime(n)`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i> y realizando 30 repeticiones de la totalidad del experimento. En cada ejecución, se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
+El experimento consiste en determinar para cada número entero (en el orden de cada conjunto) si es o no un número primo, usando el algoritmo `is_prime`, variando en cada ejecución el número de núcleos habilitados en el <i>cluster</i> y realizando 30 repeticiones de la totalidad del experimento. En cada ejecución, se genera una tupla con la siguiente estructura `(core, conjunto, tiempo)`.
 
 ### Condiciones computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [4] que incluye la función `foreach`, la cual permite la ejecución paralela de los procesos a partir de la declaración de un <i>cluster</i> con <a href="https://www.codecogs.com/eqnedit.php?latex=k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?k" title="k" /></a> núcleos activos.
@@ -60,14 +60,14 @@ La Figura 1 representa el resultado de la ejecución con 30 repeticiones, divido
 
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_A.png"/><br>
-  <b>Figura 1.</b> Variación del tiempo en función de los núcleos disponibles y el ordenamiento del conjunto.
+  <b>Figura 1.</b> Variación del tiempo en función de los núcleos habilitados y el ordenamiento del conjunto.
 </p>
 
-Sin embargo, no se obvia un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2(a) despliega una comparación del tiempo en función del número de núcleos habilitados. Se aprecia nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas. La Figura 2(b) despliega una comparación del tiempo en función de los conjuntos de prueba, se aprecia como el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
+Sin embargo, no se visualiza un efecto relevante en el tiempo de computo entre los diferentes conjuntos de prueba. La Figura 2(a) despliega una comparación del tiempo en función del número de núcleos habilitados. Se aprecia nuevamente el efecto positivo que tiene el incremento de núcleos durante el procesamiento de tareas. La Figura 2(b) despliega una comparación del tiempo en función de los conjuntos de prueba, se aprecia como el tipo de ordenamiento no tiene un efecto relevante en el tiempo de computo.
  
 <p align="center">
   <img src="https://github.com/dagoquevedo/parallelr/blob/master/P3/P3_C.png"/><br>
-  <b>Figura 2.</b> Variación del tiempo en función de los núcleos disponibles y el ordenamiento del conjunto.
+  <b>Figura 2.</b> Variación del tiempo en función de los núcleos habilitados y el ordenamiento del conjunto.
 </p>
 
 La Figura 3 muestra la actividad de los núcleos durante la ejecución de la experimentación. La lectura de las estadísticas del CPU fue posible usando el comando `mpstat`. Conforme se agregan más núcleos al <i>cluster</i> la actividad del CPU se incrementa, pero logra mantener un balanceo de cargas entre los núcleos habilitados.
