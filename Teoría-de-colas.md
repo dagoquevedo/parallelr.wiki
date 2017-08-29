@@ -28,7 +28,7 @@ is_prime = function(n) {
     return(T)
 }
 ```
-Como puede deducirse, el número de operaciones requeridas esta en función del numero entero ![f1]; para determinar la primalidad de ![f1], el mayor factor primo que se necesita no es mayor que ![f2], por lo cual el número de candidatos a factor primo es aproximadamente:
+Como puede deducirse, el número de operaciones requeridas esta en función ![f1]. Para determinar la primalidad de ![f1], el mayor factor primo que se necesita no es mayor que ![f2], por lo cual el número de candidatos a factor primo es aproximadamente:
 
 <p align="center">
   <img src="https://latex.codecogs.com/gif.latex?\frac{n}{\ln\sqrt&space;n-1}"/>,
