@@ -61,6 +61,17 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 ## Resultados
 
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_1.png"/>
+</p>
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_2.png"/>
+</p>
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_B_02.gif"/>
+</p>
 
 #### Bibliografía
 1. M. Berg, O. Cheong, M.V. Kreveld and M. Overmars. <i>Computational Geometry: Algorithms and Applications</i>. Springer, 3ra edición, 2008.
