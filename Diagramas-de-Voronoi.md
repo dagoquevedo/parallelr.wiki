@@ -101,7 +101,7 @@ La Figura 4 muestra una animación de crecimiento de las celdas alrededor de las
 ## Conclusiones
 A partir de la evidencia empírica y estadística mostrada en los resultados de la generación de diagramas de Voronoi, se concluye lo siguiente:
 
-1. El tamaño de la matriz tiene un efecto en el largo de las grietas. Esto tiene sentido dado que a un mayor espacio dado por <img src="https://latex.codecogs.com/gif.latex?n"/> las grietas tienen un mayor espacio de dispersión.
+1. El tamaño de la matriz tiene un efecto en el largo de las grietas. Esto tiene sentido dado que a un mayor espacio en <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/> las grietas tienden a tener un mayor espacio de dispersión.
 
 2. El número de semillas no tiene un efecto en el largo de las grietas. Esto puede deberse a que independientemente del número de semillas, se generarán fronteras entre estas, lo que da espacio una potencial propagación de una grieta.
 
