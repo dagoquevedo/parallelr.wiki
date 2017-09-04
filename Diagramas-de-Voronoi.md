@@ -94,7 +94,7 @@ La Figura 4 muestra una animación de crecimiento de las celdas alrededor de las
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_B_02.gif" height="40%" width="40%"/><br>
-<b>Figura 4.</b> Diagrama de Voronoi con semillas esparcidas bajo una distribución Binomial.
+<b>Figura 4.</b> Diagrama de Voronoi con un crecimiento de las celdas alrededor de las semillas.
 </p>
 
 
