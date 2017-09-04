@@ -46,7 +46,7 @@ cell =  function(pos) {
 
 A continuación se establecen las condiciones de diseño y definición de experimentos para satisfacer los objetivos y  analizar los resultados de esta práctica.
 
-* Para analizar el efecto del número de semillas <img src="https://latex.codecogs.com/gif.latex?k"/> y el tamaño de la zona dada por <img src="https://latex.codecogs.com/gif.latex?n"/>, se establece entonces tamaños de <img src="https://latex.codecogs.com/gif.latex?n\in\[50,200]"/> discretizado a 50 unidades y <img src="https://latex.codecogs.com/gif.latex?k\in\[4,12]"/> discretizado a 4 unidades. El experimento es entonces una serie de ejecuciones con las posibles combinaciones de los conjuntos discretizados <img src="https://latex.codecogs.com/gif.latex?n"/> y <img src="https://latex.codecogs.com/gif.latex?k"/> cómo parámetros.
+* Para analizar el efecto del número de semillas <img src="https://latex.codecogs.com/gif.latex?k"/> y el tamaño de la zona dada por <img src="https://latex.codecogs.com/gif.latex?n"/>, se establece entonces tamaños de <img src="https://latex.codecogs.com/gif.latex?n\in\[50,200]"/> discretizado a 50 unidades y <img src="https://latex.codecogs.com/gif.latex?k\in\[4,12]"/> discretizado a 4 unidades. El experimento es entonces una serie de ejecuciones con las posibles combinaciones de los conjuntos discretizados <img src="https://latex.codecogs.com/gif.latex?n"/> y <img src="https://latex.codecogs.com/gif.latex?k"/> cómo parámetros. Se realiza un análisis estadístico para reafirmar las conclusiones empíricas.
 
 * Se utilizan tres distribuciones probabilísticas para esparcir las <img src="https://latex.codecogs.com/gif.latex?k"/> semillas en el plano cartesiano: (a), Distribución de Poisson con un <img src="https://latex.codecogs.com/gif.latex?\lambda=n/2"/>. (b) Distribución Binomial con un tamaño <img src="https://latex.codecogs.com/gif.latex?l=n/4"/>, y una probabilidad <img src="https://latex.codecogs.com/gif.latex?x=50\%"/>, (c) Distribución normal, la cual queda implicita con el uso de la función `sample`. Se realiza una única ejecución por cada distribución con <img src="https://latex.codecogs.com/gif.latex?k=12"/> y <img src="https://latex.codecogs.com/gif.latex?n=300"/>.
 
@@ -77,13 +77,13 @@ Para confirmar las conclusiones del análisis gráfico se procede a realizar un 
 
 En el caso de la hipótesis alternativa ![f4], el <i>p</i>-value que se obtiene es lo suficientemente menor respecto el nivel de significancia ![f6], por lo que se rechaza la hipótesis nula y se acepta la hipótesis alternativa. Por el contrario la hipótesis alternativa ![f5] se rechaza, al obtener un valor de <i>p</i>-value mayor al nivel de significancia. Por lo anterior, los resultados estadísticos confirman el análisis gráfico del experimento.
 
-La siguiente imagen muestra la generación de un diagrama de Voronoi bajo una selección de las semillas bajo una distribución normal en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>.
+La siguiente imagen muestra la generación de un diagrama de Voronoi con una selección de las semillas bajo una distribución normal en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>.
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_2.png" height="40%" width="40%"/><br>
 <b>Figura 2.</b> Diagrama de Voronoi con semillas esparcidas bajo una distribución Normal.
 </p>
 
-La siguiente imagen muestra la generación de un diagrama de Voronoi bajo una selección de las semillas bajo una distribución de Poisson en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>. Se observa como las semillas están distribuidas uniformemente en el área central de la matriz, lo que ocasiona un efecto de embudo en la figura resultante.
+La siguiente imagen muestra la generación de un diagrama de Voronoi con una selección de las semillas bajo una distribución de Poisson en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>. Se observa como las semillas están distribuidas uniformemente en el área central de la matriz, lo que ocasiona un efecto de embudo en la figura resultante.
  
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_1.png" height="40%" width="40%"/><br>
