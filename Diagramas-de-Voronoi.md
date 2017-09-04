@@ -61,7 +61,7 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 ## Resultados
 
-La Figura 1 muestra la comparación del tamaño de las grietas generadas para cada combinación <img src="https://latex.codecogs.com/gif.latex?(n,k)"/>. Se observa que el tamaño de la matriz si tiene un efecto en el tamaño de las grietas más no así el número de semillas distribuidas, en este caso de manera normal.
+La Figura 1 muestra la comparación del tamaño de las grietas generadas para cada combinación <img src="https://latex.codecogs.com/gif.latex?(n,k)"/>. Se observa que el tamaño de la matriz si tiene un efecto en el tamaño de las grietas más no así el número de semillas distribuidas, en este caso bajo una distribución normal.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_04.png"/>
