@@ -61,16 +61,40 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 ## Resultados
 
-<p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_1.png"/>
-</p>
+La Figura 1 muestra la comparación del tamaño de las grietas generadas para cada combinación <img src="https://latex.codecogs.com/gif.latex?(n,k)"/>. Se observa que el tamaño de la matriz si tiene un efecto en el tamaño de las grietas más no así el número de semillas distribuidas, en este caso de manera normal.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_2.png"/>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_04.png"/>
+<b>Figura 1.</b> Comparación de largo de las grietas respecto al tamaño del la matriz y número de semillas.
 </p>
 
+Para confirmar las conclusiones del análisis gráfico se procede a realizar un análisis estadístico, formulando las siguientes hipótesis alternativas, ![f4]: El tamaño de la matriz dado por <img src="https://latex.codecogs.com/gif.latex?n"/> tiene un efecto sobre el tamaño de las grietas. ![f5]: El número de semillas dado por <img src="https://latex.codecogs.com/gif.latex?k"/> tiene un efecto sobre el tamaño de las grietas. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por usar una prueba no paramétrica de Kruskal-Wallis [\[5\]](#bibliograf%C3%ADa). Se establece un nivel de significancia ![f6]. La siguiente tabla muestra el resultado de este análisis.
+
+| Hipótesis | <i>p</i>-value |
+| :---:  | :--- |
+| ![f4] | 1.338e-08 |
+| ![f5] | 0.3038763 |
+
+En el caso de la hipótesis alternativa ![f4], el <i>p</i>-value que se obtiene es lo suficientemente menor respecto el nivel de significancia ![f6], por lo que se rechaza la hipótesis nula y se acepta la hipótesis alternativa. Por el contrario la hipótesis alternativa ![f5] se rechaza, al obtener un valor de <i>p</i>-value mayor al nivel de significancia. Por lo anterior, los resultados estadísticos confirman el análisis gráfico del experimento.
+
+La siguiente imagen muestra la generación de un diagrama de Voronoi bajo una selección de las semillas bajo una distribución normal en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>.
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_B_02.gif"/>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_2.png" height="40%" width="40%"/><br>
+<b>Figura 2.</b> Diagrama de Voronoi con semillas esparcidas bajo una distribución Normal.
+</p>
+
+La siguiente imagen muestra la generación de un diagrama de Voronoi bajo una selección de las semillas bajo una distribución de Poisson en un espacio <img src="https://latex.codecogs.com/gif.latex?n\times&space;n"/>. Se observa como las semillas están distribuidas uniformemente en el área central de la matriz, lo que ocasiona un efecto de embudo en la figura resultante.
+ 
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_A_02_1.png" height="40%" width="40%"/><br>
+<b>Figura 3.</b> Diagrama de Voronoi con semillas esparcidas bajo una distribución de Poisson.
+</p>
+
+La Figura 4 muestra una animación de crecimiento de las celdas alrededor de las semillas, las cuales aparecen en momentos distintos durante la ejecución.
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/P4_B_02.gif" height="40%" width="40%"/><br>
+<b>Figura 4.</b> Diagrama de Voronoi con semillas esparcidas bajo una distribución Binomial.
 </p>
 
 #### Bibliografía
@@ -78,3 +102,9 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 2. E.A. Rodríguez Tello. Diagramas de Voronoi, <i>Notas de clase</i>, Cinvestav, 2013. http://www.tamps.cinvestav.mx/~ertello/gc/sesion16.pdf
 3. S.E. Schaeffer. Práctica 4: Diagramas de Voronoi, <i>R paralelo: simulación & análisis de datos</i>, http://elisa.dyndns-web.com/teaching/comp/par/p4.html.
 4. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, https://cran.r-project.org/web/packages/doParallel/doParallel.pdf.
+5. W.H. Kruskal y W.A. Wallis. Use of ranks in one-criterion variance analysis. <i>Journal of the American Statistical Association</i>, 47(260): 583-621, 1952.
+
+
+[f4]: https://latex.codecogs.com/gif.latex?H_a
+[f5]: https://latex.codecogs.com/gif.latex?H_b
+[f6]: https://latex.codecogs.com/gif.latex?\alpha=5\\%
