@@ -74,7 +74,6 @@ Para lograr el efecto de crecimiento de las celdas alrededor de las semillas se 
 </li>
 </ul>
 
-
 <p align="center">
 <img src="https://latex.codecogs.com/gif.latex?\mathcal{V}(p_i)&space;=&space;\{k:&space;\left&space;\|&space;p_i&space;-&space;k&space;\right&space;\|&space;<&space;r_k,&space;\forall&space;j\neq&space;i&space;\}"/>.
 </p>
