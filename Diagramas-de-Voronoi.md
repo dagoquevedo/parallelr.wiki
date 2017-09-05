@@ -1,6 +1,6 @@
 ## Introducción
 
-<p align="justify"> 
+<p align="justify">
 Los diagramas de Voronoi <a href="#bibliograf%C3%ADa">[1,2]</a> se encuentran entre las más importantes estructuras en la geometría computacional, este codifica la información de proximidad entre los elementos. Sea <img src="https://latex.codecogs.com/gif.latex?P=\{p_1,\dots,p_n\}"/> un conjunto de puntos en el plano (o en cualquier espacio <img src="https://latex.codecogs.com/gif.latex?d"/>-dimensional), los cuales llamaremos celda. Definimos como <img src="https://latex.codecogs.com/gif.latex?\mathcal{V}(p_i)"/>, la celda de Voronoi para <img src="https://latex.codecogs.com/gif.latex?p_i"/>, como el conjunto de puntos <img src="https://latex.codecogs.com/gif.latex?k"/> en el plano que están más cerca de <img src="https://latex.codecogs.com/gif.latex?p_i"/> que de cualquier otro sitio. Es decir la celda de Voronoi se define por
 </p>
 
@@ -86,7 +86,7 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 ## Resultados
 <p align="justify">
-La Figura 1 muestra la comparación del tamaño de las grietas generadas para cada combinación <img src="https://latex.codecogs.com/gif.latex?(n,k)"/>. Se observa que el tamaño de la matriz si tiene un efecto en el tamaño de las grietas más no así el número de semillas distribuidas, en este caso bajo una distribución normal.
+La <b>figura 1</b> muestra la comparación del tamaño de las grietas generadas para cada combinación <img src="https://latex.codecogs.com/gif.latex?(n,k)"/>. Se observa que el tamaño de la matriz si tiene un efecto en el tamaño de las grietas más no así el número de semillas distribuidas, en este caso bajo una distribución normal.
 </p>
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P4/img/P4_A_04.png"/>
@@ -97,7 +97,6 @@ La Figura 1 muestra la comparación del tamaño de las grietas generadas para ca
 Para confirmar las conclusiones del análisis gráfico se procede a realizar un análisis estadístico, formulando las siguientes hipótesis alternativas, <img src="https://latex.codecogs.com/gif.latex?H_a"/>: El tamaño de la matriz dado por <img src="https://latex.codecogs.com/gif.latex?n"/> tiene un efecto sobre el tamaño de las grietas. <img src="https://latex.codecogs.com/gif.latex?H_b"/>: El número de semillas dado por <img src="https://latex.codecogs.com/gif.latex?k"/> tiene un efecto sobre el tamaño de las grietas. Bajo la posibilidad de que la distribución de la muestra no cumpla con las condiciones de normalidad, se opta por usar una prueba no paramétrica de Kruskal-Wallis <a href="#bibliograf%C3%ADa">[5]</a>. Se establece un nivel de significancia <img src="https://latex.codecogs.com/gif.latex?\alpha=5\%"/>. La siguiente tabla muestra el resultado de este análisis.
 </p>
 
-<center>
 <table>
   <tr>
     <th>Hipótesis</th>
@@ -112,7 +111,6 @@ Para confirmar las conclusiones del análisis gráfico se procede a realizar un 
     <td>0.3038763</td>
   </tr>
 </table>
-</center>
 
 <p align="justify">
 En el caso de la hipótesis alternativa <img src="https://latex.codecogs.com/gif.latex?H_a"/>, el valor <img src="https://latex.codecogs.com/gif.latex?p"/> que se obtiene es lo suficientemente menor respecto el nivel de significancia <img src="https://latex.codecogs.com/gif.latex?\alpha=5\%"/>, por lo que se rechaza la hipótesis nula y se acepta la hipótesis alternativa. Por el contrario la hipótesis alternativa <img src="https://latex.codecogs.com/gif.latex?H_b"/> se rechaza, al obtener un valor <img src="https://latex.codecogs.com/gif.latex?p"/> mayor al nivel de significancia. Por lo anterior, los resultados estadísticos confirman el análisis gráfico del experimento.
@@ -135,7 +133,7 @@ La siguiente imagen muestra la generación de un diagrama de Voronoi con una sel
 </p>
 
 <p align="justify">
-La Figura 4 muestra una animación de crecimiento de las celdas alrededor de las semillas, las cuales aparecen en momentos distintos durante la ejecución.
+La <b>figura 4</b> muestra una animación de crecimiento de las celdas alrededor de las semillas, las cuales aparecen en momentos distintos durante la ejecución.
 </p>
 
 <p align="center">
@@ -166,32 +164,18 @@ El número de semillas no tiene un efecto en el largo de las grietas. Esto puede
 #### Bibliografía
 <ol>
 <li>
-<p align="justify">
 M. Berg, O. Cheong, M.V. Kreveld and M. Overmars. <i>Computational Geometry: Algorithms and Applications</i>. Springer, 3ra edición, 2008.
-</p>
 </li>
-
 <li>
-<p align="justify">
 E.A. Rodríguez Tello. Diagramas de Voronoi, <i>Notas de clase</i>, Cinvestav, 2013, <a href="http://www.tamps.cinvestav.mx/~ertello/gc/sesion16.pdf">[link]</a>
-</p>
 </li>
-
 <li>
-<p align="justify">
 S.E. Schaeffer. Práctica 4: Diagramas de Voronoi, <i>R paralelo: simulación & análisis de datos</i>, <a href="http://elisa.dyndns-web.com/teaching/comp/par/p4.html">[link]</a>
-</p>
 </li>
-
 <li>
-<p align="justify">
 R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, <a href="https://cran.r-project.org/web/packages/doParallel/doParallel.pdf">[link]</a>.
-</p>
 </li>
-
 <li>
-<p align="justify">
 W.H. Kruskal y W.A. Wallis. Use of ranks in one-criterion variance analysis. <i>Journal of the American Statistical Association</i>, 47(260): 583-621, 1952.
-</p>
 </li>
 </ol>
