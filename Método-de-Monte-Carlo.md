@@ -1,5 +1,12 @@
 ## Introducción
 
+La simulación de Monte Carlo fue creada para resolver integrales que no se pueden resolver por métodos analíticos. Posteriormente se utilizó para cualquier esquema que emplee números aleatorios, usando variables aleatorias con distribuciones de probabilidad conocidas. Este método es ideal para situaciones en las cuales algún valor o alguna distribución no se conoce y resulta complicado de determinar de manera analítica. De manera formal se define como sigue
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=y=\frac{1}{M}\sum_{i=1}^{N}&space;g_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?y=\frac{1}{M}\sum_{i=1}^{N}&space;g(x_i)" title="y=\frac{1}{M}\sum_{i=1}^{N} g_i" /></a>,
+</p>
+
+Donde ![f1] es el factor estimado en la <img src="https://latex.codecogs.com/gif.latex?i"/>-ésima iteración, <img src="https://latex.codecogs.com/gif.latex?x_i"/> es un número aleatorio con una distribución <img src="https://latex.codecogs.com/gif.latex?\sim&space;N(\mu,\sigma^2)"/> y ![f2] es el número de iteraciones o tamaño de la muestra, el método tiene un error absoluto de la estimación que decrece a razón de <img src="https://latex.codecogs.com/gif.latex?1/\sqrt(N)"/>  en virtud del teorema del límite central.
 ## Objetivo
 
 ## Experimentación
@@ -29,8 +36,5 @@
 3. S.E. Schaeffer. Práctica 4: Diagramas de Voronoi, <i>R paralelo: simulación & análisis de datos</i>, http://elisa.dyndns-web.com/teaching/comp/par/p4.html.
 4. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, https://cran.r-project.org/web/packages/doParallel/doParallel.pdf.
 
-[f1]: https://latex.codecogs.com/gif.latex?n
-[f2]: https://latex.codecogs.com/gif.latex?k
-[f4]: https://latex.codecogs.com/gif.latex?H_a
-[f5]: https://latex.codecogs.com/gif.latex?H_b
-[f6]: https://latex.codecogs.com/gif.latex?\alpha=5\\%
+[f1]: https://latex.codecogs.com/gif.latex?g
+[f2]: https://latex.codecogs.com/gif.latex?M
