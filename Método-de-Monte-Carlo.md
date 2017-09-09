@@ -38,12 +38,12 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P5/img/P5_B.png"/><br>
-<b>Figura 2.</b> Tiempo de ejecución y desviación del resultado en la estimación del valor <img src="https://latex.codecogs.com/gif.latex?\pi"/>.
+<b>Figura 2.</b> Tiempo de ejecución y desviación del resultado en la estimación del valor de <img src="https://latex.codecogs.com/gif.latex?\pi"/>.
 </p>
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P5/img/P5_C.gif"/><br>
-<b>Figura 2.</b> Resultado y evaluación de la asertividad en el pronóstico del virus por vector Zika.
+<b>Figura 3.</b> Resultado y evaluación de la asertividad en el pronóstico del virus por vector Zika.
 </p>
 
 
