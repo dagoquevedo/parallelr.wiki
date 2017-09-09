@@ -6,7 +6,7 @@ La simulación de Monte Carlo fue creada para resolver integrales que no se pued
 <img src="https://latex.codecogs.com/gif.latex?y=\frac{1}{M}\sum_{i=1}^{N}&space;g(x_i),">
 </p>
 
-donde ![f1] es la función que deterina el factor estimado en la <img src="https://latex.codecogs.com/gif.latex?i"/>-ésima iteración, <img src="https://latex.codecogs.com/gif.latex?x_i"/> es un número aleatorio con una distribución <img src="https://latex.codecogs.com/gif.latex?\sim&space;N(\mu,\sigma^2)"/> y ![f2] es el tamaño de la muestra o número total de estimaciones independientes, el método tiene un error absoluto de la estimación que decrece a razón de <img src="https://latex.codecogs.com/gif.latex?1/\sqrt(N)"/> por el teorema del límite central.
+donde ![f1] es la función que computa el factor estimado en la <img src="https://latex.codecogs.com/gif.latex?i"/>-ésima iteración, <img src="https://latex.codecogs.com/gif.latex?x_i"/> es un número aleatorio con una distribución <img src="https://latex.codecogs.com/gif.latex?\sim&space;N(\mu,\sigma^2)"/> y ![f2] es el tamaño de la muestra o número total de estimaciones independientes, el método tiene un error absoluto de la estimación que decrece a razón de <img src="https://latex.codecogs.com/gif.latex?1/\sqrt(N)"/> por el teorema del límite central.
 ## Objetivo
 
 El objetivo general de es analizar el efecto que tiene el tamaño de la muestra sobre la calidad de los resultados y el tiempo de procesamiento. En específico, desglosamos las actividades en los siguientes objetivos
@@ -22,7 +22,7 @@ El objetivo general de es analizar el efecto que tiene el tamaño de la muestra 
 <img src="https://latex.codecogs.com/gif.latex?\pi&space;\approx&space;3.1415926">
 </p>
 
-3. Se tiene la base histórica de la infección por vector del virus Zika en el estado de Oaxaca de las primeras 34 semanas del año 2016 [\[6\]](#bibliograf%C3%ADa). Implementar la técnica propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) para pronosticar las siguientes semanas. Calcular la precisión para los estimados obtenido y realizar una comparación de los valores reportados en los boletines posteriores.
+3. Se tiene la base histórica de la infección por vector del virus Zika correspondiente al estado de Oaxaca, con observaciones de las primeras 34 semanas del año 2016 [\[6\]](#bibliograf%C3%ADa). Se deberá implementar la técnica propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) para pronosticar las siguientes semanas. Calcular la precisión para los estimados obtenido y realizar una comparación de los valores reportados en los boletines posteriores.
 
 ## Experimentación
 ### Diseño
