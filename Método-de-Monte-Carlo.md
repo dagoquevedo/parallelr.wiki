@@ -13,19 +13,27 @@ El objetivo general de esta práctica es analizar el efecto que tiene el tamaño
 
 1. Examinar el efecto del tamaño de la muestra en la precisión del estimado de la siguiente integral y realizar una comparacion del resultado obtenido con el valor resuelto por Wolfram Alpha, así como el tiempo de ejecución.
 <p align = "center">
-<img src="https://latex.codecogs.com/gif.latex?\int_{7}^{3}\frac{1}{\exp(x)&plus;\exp(-x)}dx\approx&space;0.048834."/>
+<img src="https://latex.codecogs.com/gif.latex?f(x)=\int_{7}^{3}\frac{1}{\exp(x)&plus;\exp(-x)}dx\approx&space;0.048834."/>
 </p>
 
-2. Implementar la estimación del valor de <img src="https://latex.codecogs.com/gif.latex?\pi"/> propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) con paralelismo y realizar una comparación del resultado obtenido con el valor resuelto por Wolfram Alph, que es aproximadamente 
+2. Implementar la estimación del valor de <img src="https://latex.codecogs.com/gif.latex?\pi"/> propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) con paralelismo y realizar una comparación del resultado obtenido con el valor resuelto por Wolfram Alph, que es aproximadamente
 
 <p align = "center">
-<img src="https://latex.codecogs.com/gif.latex?\pi&space;\approx&space;3.1415926">
+<img src="https://latex.codecogs.com/gif.latex?\pi&space;\approx&space;3.1415926">.
 </p>
 
 3. Se tiene la base histórica de la infección por vector del virus Zika correspondiente al estado de Oaxaca, con observaciones de las primeras 34 semanas del año 2016 [\[6\]](#bibliograf%C3%ADa). Se deberá implementar la técnica propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) para pronosticar las siguientes semanas. Calcular la precisión para los estimados obtenido y realizar una comparación de los valores reportados en los boletines posteriores.
 
 ## Experimentación
 ### Diseño
+
+Se establecen a continuación las condiciones de diseño y definición de experimentos para satisfacer los objetivos y analizar los resultados de esta práctica. En cada uno de los métodos codificados, se tienen dos parámetros de control que afectan el comportamiento de los algoritmo: <img src="https://latex.codecogs.com/gif.latex?k">, el número de iteraciones que realiza el método de Monte-Carlos y <img src="https://latex.codecogs.com/gif.latex?n"> que define la cardinalidad del conjunto de números aleatorios generados bajo una distribución en cada iteración del método. Por lo anterior, el tamaño de la muestra es <a href="https://www.codecogs.com/eqnedit.php?latex=M=n\times&space;k" target="_blank"><img src="https://latex.codecogs.com/gif.latex?M=n\times&space;k" title="M=n\times k" /></a>.
+
+1. En el cálculo de aproximación a la integral definida en los objetivos, los parámetros se definen como <img src="https://latex.codecogs.com/gif.latex?n\in\[500,5000\]"/>, discretizado en pasos de 500 y <img src="https://latex.codecogs.com/gif.latex?k\in\[100,1000\]"/>, discretizado en pasos de 100; ejecutando la totalidad del experimento con 20 reinicios. La distribución de los números pseudo-aleatorios esta dada por la función <img src="https://latex.codecogs.com/gif.latex?g(x)=2f(x)/\pi"/>, con límites de iteración en la generación de <img src="https://latex.codecogs.com/gif.latex?\[-6,6\]"/> con pasos de <img src="https://latex.codecogs.com/gif.latex?\0.5"/>.
+
+2. Para el cálculo de aproximación de <img src="https://latex.codecogs.com/gif.latex?\pi"> los parámetros se definen como <img src="https://latex.codecogs.com/gif.latex?n\in\[100,1000\]"/>, discretizado en pasos de 100 y <img src="https://latex.codecogs.com/gif.latex?k\in\[10,100\]"/>, discretizado en pasos de 10; ejecutando la totalidad del experimento con 20 reinicios independientes. Se utiliza una distribución normal uniforme para la generación de los números pseudo-aleatorios, con límites de generación entre <img src="https://latex.codecogs.com/gif.latex?\[-0.5,0.5\]"/>.
+
+3. En el pronóstico de los casos subsecuentes de Zika, se proponen dos modelos: (a) el propuesto por Kurt [\[3\]](#bibliograf%C3%ADa), el cual denotaremos como **Modelo 1**,  y (b) un modelo que resultado de la combinación de Monte-Carlo y Arima el cual denotaremos como **Modelo 2**, en este último modelo se hace uso de la función `auto.arima` para determinar el mejor modelo de Arima a iterar en la simulación de Monte-Carlo.
 
 ### Condiciones computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach` y el paquete `forecast` [\[5\]](#bibliograf%C3%ADa) para el uso del modelo Arima.
