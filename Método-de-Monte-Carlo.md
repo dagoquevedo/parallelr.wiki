@@ -23,7 +23,7 @@ El objetivo general de esta práctica es analizar el efecto que tiene el tamaño
 <img src="https://latex.codecogs.com/gif.latex?\pi&space;\approx&space;3.1415926">.
 </p>
 
-3. Se tiene la base histórica de la infección por vector del virus Zika correspondiente al estado de Oaxaca, con observaciones de las primeras 34 semanas del año 2016 [\[6\]](#bibliograf%C3%ADa). Se deberá implementar la técnica propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) para pronosticar las siguientes semanas. Calcular la precisión para los estimadores obtenidos y realizar una comparación de los valores reportados en los boletines posteriores.
+3. Se tiene la base histórica de la infección por vector del virus Zika [\[7\]](#bibliograf%C3%ADa) correspondiente al estado de Oaxaca, con observaciones de las primeras 34 semanas del año 2016 [\[6\]](#bibliograf%C3%ADa). Se deberá implementar la técnica propuesta por Kurt [\[3\]](#bibliograf%C3%ADa) para pronosticar las siguientes semanas. Calcular la precisión para los estimadores obtenidos y realizar una comparación de los valores reportados en los boletines posteriores.
 
 ## Experimentación
 ### Diseño
@@ -75,7 +75,7 @@ Finalmente, en la **figura 3** se despliegan los resultados del pronóstico esta
 
 1. Para los experimentos del cálculo de aproximación de la integral y <img src="https://latex.codecogs.com/gif.latex?\pi"/> se confirma que el tamaño de la muestra tiene una relación con la calidad del resultado del estimador, además de obviar el hecho de un incremento en el tiempo de computo.
 
-2. La baja calidad del pronóstico de ambos modelos confirman la incertidumbre existente en la serie de datos. La situación que se pretende estimar se conforma de otras tantas variables del entorno (variables independientes) que afectan el número de casos en cada semana (variable dependiente), por lo cual tratar realizar un pronóstico a través de una metodología de serie de tiempo puede conllevar a resultados de pobre calidad. En este caso se recomienda realizar un levantamiento mayor de estas variables independientes (clima, humedad, región, altitud, estacionalidad, etc.) y modelar el problema como una **regresión multivariable**.
+2. La baja calidad del pronóstico de ambos modelos confirman la incertidumbre existente en la serie de datos. La situación que se pretende estimar se conforma de otras tantas variables del entorno [\[7\]](#bibliograf%C3%ADa) (variables independientes) que afectan el número de casos en cada semana (variable dependiente), por lo cual tratar realizar un pronóstico a través de una metodología de serie de tiempo puede conllevar a resultados de pobre calidad. En este caso se recomienda realizar un levantamiento mayor de estas variables independientes (clima, humedad, región, altitud, estacionalidad, etc.) y modelar el problema como una **regresión multivariable**.
 
 #### Bibliografía
 1. P. E. Kloeden, E. Platen. <i>Numerical Solution of Stochastic Differential Equations</i>, Springer, Berlin, 1992.
@@ -84,7 +84,7 @@ Finalmente, en la **figura 3** se despliegan los resultados del pronóstico esta
 4. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package, <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/doParallel/doParallel.pdf).
 5. R. Hyndman, M. O'Hara-Wild, C. Bergmeir, <i>et al.</i>. Package ‘forecast’, <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/forecast/forecast.pdf).
 6. Boletín Epidemiológico, Secretaría de Salud - Dirección General de Epidemiología, 2016, [\[url\]](https://www.gob.mx/salud/acciones-y-programas/boletinepidemiologico-sistema-nacional-de-vigilancia-epidemiologica-sistema-unico-de-informacion-90794).
-
+7. Enfermedad por el virus de Zika. OMS, 2016, [\[url\]](http://www.who.int/mediacentre/factsheets/zika/es/).
 
 [f1]: https://latex.codecogs.com/gif.latex?g
 [f2]: https://latex.codecogs.com/gif.latex?M
