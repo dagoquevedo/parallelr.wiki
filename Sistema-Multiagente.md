@@ -114,7 +114,7 @@ La **figura 4** muestra un mapa de calor como resultado del experimento, el cual
 Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de infección tiende a decrecer; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> la propagación de la infección aumenta, esto es más evidente cuando <img src="https://latex.codecogs.com/gif.latex?p_v=0.00"/>, alcanzando la situción más crítica del escenario del experimento.
 
 ## Conclusiones
-Basado en los resultados de la prueba empiríca se confirma la conclusión de que las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección.
+Basado en los resultados de la prueba empiríca se confirma que las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección. Al incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de infección tiende a decrecer y en sentido inverso de lo anterior, la propagación máxima de la infección tiende a aumentar.
 
 #### Bibliografía
 1. J. Béjar. Sistemas multiagentes. <i>Notas de curso: Enginyeria del Coneixement i Sistemes Distribuïts Intel.ligents</i>, Universitat Politècnica de Catalunya, 2016, [\[url\]](http://www.cs.upc.edu/~bejar/ecsdi/Teoria/ECSDI02a-Agentes.pdf).
