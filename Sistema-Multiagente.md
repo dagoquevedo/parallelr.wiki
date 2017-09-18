@@ -1,28 +1,28 @@
 ## Introducción
 
-Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent system</i>) [\[1,2\]](#bibliograf%C3%ADa) es un sistema compuesto de múltiples agentes con estados internos que interaccionan entre ellos, donde un **agente** se define como entidad capaz de actuar de manera independiente, de percibir y reaccionar a las condiciones de un entorno, satisfaciendo los objetivos de diseño y sujeto a un conjunto de reglas [\[3\]](#bibliograf%C3%ADa). La **figura 1** (tomada de [\[1\]](#bibliograf%C3%ADa)) muestra el diagrama de un sistema multiagente reactivo con estado interno, en el cual se identifica **sensores** que percibe las condiciones del entorno y **actuadores** que retornan un acción hacia el entorno.
+Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent system</i>) [\[1,2\]](#bibliograf%C3%ADa) es un sistema compuesto de múltiples agentes con estados internos que interaccionan entre ellos, donde un **agente** se define como una entidad capaz de actuar de manera independiente, de percibir y reaccionar a las condiciones de un entorno, satisfaciendo los objetivos de diseño y sujeto a un conjunto de reglas [\[3\]](#bibliograf%C3%ADa). La **figura 1** (tomada de [\[1\]](#bibliograf%C3%ADa)) muestra el diagrama de un sistema multiagente reactivo con estado interno, en el cual se identifica **sensores** que percibe las condiciones del entorno y **actuadores** que retornan un acción hacia el entorno.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_4.png" width="50%" height="50%"/><br>
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5,6\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">. La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
+En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5,6\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en los períodos subsecuentes. La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> y definida de la siguiente manera
 
 <p align="center">
 <img src="https://latex.codecogs.com/gif.latex?p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." />
 </p>
 
-donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agentes tendrán coordenadas <img src="https://latex.codecogs.com/gif.latex?x"> y <img src="https://latex.codecogs.com/gif.latex?y">, una dirección y una velocidad, expresadas en términos de <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/>. Los agentes se posicionan uniformemente al azar en un **torus** formado por doblar un rectángulo de <img src="https://latex.codecogs.com/gif.latex?\ell&space;\times&space;\ell"/>, visualizando en todo momento el rectángulo en dos dimensiones.
+donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agentes tendrán coordenadas <img src="https://latex.codecogs.com/gif.latex?x"> y <img src="https://latex.codecogs.com/gif.latex?y">, una dirección y una velocidad, expresadas en términos de <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/>. Los agentes se posicionan uniformemente al azar en un **torus** formado por doblar un rectángulo de <img src="https://latex.codecogs.com/gif.latex?\ell&space;\times&space;\ell"/>, visualizando en todo momento el rectángulo en espacio de dos dimensiones.
 
 ## Objetivo
 
 1. Identificar funcionalidades dentro del código base [\[4\]](#bibliograf%C3%ADa) que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos de paralelización.
-2. Vacunar con probabilidad <img src="https://latex.codecogs.com/gif.latex?p_v"> a los agentes al momento de crearlos de tal forma que se encuentren desde el inicio en el estado **R**, por lo cual no podrán contagiarse ni propagar la infección.
+2. Vacunar con probabilidad <img src="https://latex.codecogs.com/gif.latex?p_v"> a los agentes al momento de su creación de tal forma que se encuentren desde el inicio en el estado **R**, por lo que no podrán contagiarse ni propagar la infección.
 3. Estudiar el efecto de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación.
 
 ## Adaptaciones en el código
-Los dos primeros objetivos consisten en paralelizar funcionalidades contenidas en el código base. La primera funcionalidad que se ha paralelizado es la de la inicialización de los agentes. Este proceso puede paralelizarse debido a que no hay un precedencia de operaciones entre los agentes durante su creación. En esta adaptación se ha incluido la probabilidad de vacunación <img src="https://latex.codecogs.com/gif.latex?p_v">. La rutina propuesta se ha embebido en la función `initialization` definida a continuación.
+Los dos primeros objetivos consisten en paralelizar funcionalidades contenidas en el código base. La primera funcionalidad que se ha paralelizado es la de la inicialización de los agentes. Este proceso puede paralelizarse debido a que no es requerida una precedencia de operaciones entre los agentes durante su creación. En esta adaptación se ha incluido la probabilidad de vacunación <img src="https://latex.codecogs.com/gif.latex?p_v">. La rutina propuesta se ha contenido en la función `initialization` definida a continuación:
 
 ```
 initialization = function(pi, pv) {
@@ -41,7 +41,7 @@ initialization = function(pi, pv) {
 }
 ```
 
-La siguiente funcionalidad que se identificó para su paralelización es la infección y movimiento de los agentes. Siguiendo el orden entre ambas funcionalidades, éstas se han embebido en la función `infections`, que se define como sigue:
+La siguiente funcionalidad que se identificó para su paralelización es la infección y movimiento de los agentes. Siguiendo el orden entre ambas funcionalidades, éstas se han incluido en la función `infections`, que se define como sigue:
 
 ```
 infections = function(i, pr) {
@@ -104,14 +104,14 @@ Para el experimento en exhaustivo, se definen los siguientes valores posibles pa
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[7\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
 
 ## Resultados
-La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios independientes.
+La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los máximos porcentajes de agentes infectados obtenidos durante los 10 reinicios independientes.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_3.png" width="75%" height="75%"/><br>
 <b>Figura 4.</b> Efecto de las probabilidades de vacunación e infección inicial en la propagación de la infección.
 </p>
 
-Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de infección tiende a decrecer; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> la propagación de la infección aumenta, esto es más evidente cuando <img src="https://latex.codecogs.com/gif.latex?p_v=0.00"/>, alcanzando la situción más crítica del escenario del experimento.
+Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados tiende a decrecer; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> este valor aumenta. El comportamiento es más evidente cuando <img src="https://latex.codecogs.com/gif.latex?p_v=0.00"/>, alcanzando la situción más crítica del escenario del experimento.
 
 ## Conclusiones
 * Basado en los resultados de la prueba empiríca se confirma que las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección. Cuando el movimiento de las probabilidades sea: incrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados **decrece**. Por el contrario si se incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> el máximo porcentaje de agentes infectados **incrementa**.
