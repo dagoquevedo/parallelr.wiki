@@ -1,15 +1,13 @@
 ## Introducción
 
-Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent system</i>) [\[1,2\]](#bibliograf%C3%ADa) es un sistema compuesto de múltiples agentes con estados internos que interaccionan entre ellos, donde un **agente** se define como entidad capaz de actuar de manera independiente, de percibir y reaccionar a las condiciones de un entorno, satisfaciendo los objetivos de diseño y sujeto a un conjunto de reglas [\[3\]](#bibliograf%C3%ADa). La **figura 1** (tomada de [\[1\]](#bibliograf%C3%ADa)) muestra el diagrama de un sistema multiagente reactivo con estado interno.
+Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent system</i>) [\[1,2\]](#bibliograf%C3%ADa) es un sistema compuesto de múltiples agentes con estados internos que interaccionan entre ellos, donde un **agente** se define como entidad capaz de actuar de manera independiente, de percibir y reaccionar a las condiciones de un entorno, satisfaciendo los objetivos de diseño y sujeto a un conjunto de reglas [\[3\]](#bibliograf%C3%ADa). La **figura 1** (tomada de [\[1\]](#bibliograf%C3%ADa)) muestra el diagrama de un sistema multiagente reactivo con estado interno, en el cual se identifica **sensores** que percibe las condiciones del entorno y **actuadores** que lo afectan con acciones.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_4.png"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_4.png" width="50%" height="50%"/><br>
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5,6\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
-
-La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
+En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5,6\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">. La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
 
 <p align="center">
 <img src="https://latex.codecogs.com/gif.latex?p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." />
@@ -86,18 +84,18 @@ infections = function(i, pr) {
 La invocación paralela de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en este [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
 
 ## Diseño experimental
-El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las imagenes siguientes, donde la **figura 1** despliega una animación con cada período de la simulación. Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?t">, lo hace tambien el número de agentes infectados e inmunizados; este comportamiento es dependiente principalmente de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v">.
+El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las imagenes siguientes, donde la **figura 2** despliega una animación con cada período de la simulación. Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?t">, lo hace tambien el número de agentes infectados e inmunizados; este comportamiento es dependiente principalmente de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v">.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="75%" height="60%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_1.gif" width="60%" height="60%"/><br>
 <b>Figura 2.</b> Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
 </p>
 
-La **figura 2** compara el porcentaje de agentes infectados en cada período de la simulación. Se observa como la infección alcanza un máximo de propagación seguido de una disminución, debido a la probabilidad de recuperación dada por <img src="https://latex.codecogs.com/gif.latex?p_r">.
+La **figura 3** compara por período el porcentaje de agentes en cada uno de los estados. Se observa como después de alcanzarse el máximo en la propagación de la infección, le sigue una tendencia en la dismunición, a su vez que el número de agentes recuperados e inmunizados aumenta, este efecto en la simulación es ocasionado por la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"/>.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_2.png" width="75%" height="60%"/><br>
-<b>Figura 3.</b> Número de agentes infectados en cada período de la simulación.
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_2.png" width="75%" height="75%"/><br>
+<b>Figura 3.</b> Comparación por período del porcentaje de agentes en cada estado.
 </p>
 
 Para el experimento en exhaustivo, se definen los siguientes valores posibles para cada parámetro: <img src="https://latex.codecogs.com/gif.latex?n=50"/>, <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>. En este caso, se asume que se conoce para la infección la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Además se tiene <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/>, <img src="https://latex.codecogs.com/gif.latex?\ell=1.5"/> y <img src="https://latex.codecogs.com/gif.latex?r=0.10"/>. El método se ejecuta para cada combinación de valores de los  parámetros definidos, retornando el máximo porcentaje de agentes infectados en cada ejecución. Se realizan 10 reinicios independientes de la totalidad de las ejecuciones del método.
@@ -109,7 +107,7 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios independientes.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="75%" height="60%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_3.png" width="75%" height="75%"/><br>
 <b>Figura 4.</b> Efecto de las probabilidades de vacunación e infección inicial en la propagación de la infección.
 </p>
 
