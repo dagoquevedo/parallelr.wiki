@@ -1,10 +1,5 @@
 ## Introducción
 
-
-
-
-
-
 Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent system</i>) es un sistema compuesto de múltiples agentes con estados internos que interaccionan entre ellos, donde un **agente** se define como entidad capaz de actuar de manera independiente, de percibir y reaccionar a las condiciones de un entorno, satisfaciendo los objetivos de diseño y sujeto a un conjunto de reglas. La **figura 1** muestra el diagrama de un sistema multiagente reactivo con estado interno.
 
 <p align="center">
@@ -12,5 +7,82 @@ Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent sy
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementará un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados (conocido como el modelo SIR), el cual es definido por un número de agentes dado por <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de vacunación o inmunización de los individuos <img src="https://latex.codecogs.com/gif.latex?p_v">; se asume que la infección produce inmunidad en los recuperados, por lo cual solamente los susceptibles podrán ser infectados. La probabilidad de contagio será en nuestro caso proporcional a la distancia euclideana entre dos agentes d(i,j)d(i,j) de la siguiente manera:
- 
+En esta práctica se implementará un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados (conocido como el modelo SIR), el cual es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, Se asume que la infección produce inmunidad en los recuperados por lo que cada agente infectado tiene una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> de recuperarse y ya no volverse a infectar, por lo cual solamente los susceptibles podrán ser infectados en cada período <img src="https://latex.codecogs.com/gif.latex?t">.
+
+La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." title="p_c=\left\{\begin{matrix} 0, & \textrm{si } d(i,j)\geq r,\\ \frac{r-d}{r}, & \textrm{en otro caso}, \end{matrix}\right." /></a>
+</p>
+
+donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agentes tendrán coordenadas <img src="https://latex.codecogs.com/gif.latex?x"> y <img src="https://latex.codecogs.com/gif.latex?y">, una dirección y una velocidad, expresadas en términos de <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/>. Los agentes se posicionan uniformemente al azar en un **torus** formado por doblar un rectángulo de <img src="https://latex.codecogs.com/gif.latex?\ell&space;\times&space;\ell"/>, visualizando en todo momento el rectángulo en dos dimensiones.
+
+## Objetivo
+
+1. Identificar funcionalidades dentro del código base que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos.
+2. Vacunar con probabilidad <img src="https://latex.codecogs.com/gif.latex?p_v"> a los agentes al momento de crearlos de tal forma que se encuentren desde el inicio en el estado **R**, por lo cual no podrán contagiarse ni propagar la infección.
+3. Estudiar el efecto de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación.
+
+## Adaptaciones en el código
+Los dos primeros objetivos consisten en paralelizar funcionalidades contenidas en el código base. La primera funcionalidad que se ha paralelizado es la de la inicialización de los agentes. Este proceso puede paralelizarse debido a que no hay un precedencia de operaciones entre los agentes durante su creación. En esta adaptación se ha incluido la probabilidad de vacunación <img src="https://latex.codecogs.com/gif.latex?p_v">. La rutina propuesta se ha embebido en la función `initialization` definida a continuación.
+
+```
+initialization = function(pi, pv) {
+    e = "S"
+    if (runif(1) < pv) {
+        e = "R"
+    } else if (runif(1) < pi) {
+        e = "I"
+    }
+    
+    agent = data.frame( x  = runif(1, 0, l), y  = runif(1, 0, l),
+                        dx = runif(1,-v, v), dy = runif(1,-v, v),
+                        state = e)
+    return(agent)
+}
+```
+
+La siguiente funcionalidad que se identificó para su paralelización es la infección y movimiento de los agentes. Siguiendo el orden entre ambas funcionalidades, éstas se han embebido en la función `infections` definida a continuación.
+
+```
+infections = function(i, pr) {
+    infected = F
+    a = agents[i, ]
+    if (a$state == "S") {
+        for (j in 1:n) {
+            b = agents[j, ]
+            if (b$state == "I") {
+                dx = a$x - b$x
+                dy = a$y - b$y
+                d  = sqrt(dx^2 + dy^2)
+                if (d < r) {
+                    pc = (r - d) / r
+                    if (runif(1) < pc) {
+                        infected = T
+                    }
+                }
+            }
+        }
+    }
+    if (infected) {
+        a$state = "I"
+    } else if (a$state == "I") {
+        if (runif(1) < pr) {
+            a$state = "R"
+        }
+    }
+    a$x = a$x + a$dx
+    a$y = a$y + a$dy
+    if (a$x > l) a$x = a$x - l
+    if (a$y > l) a$y = a$y - l
+    if (a$x < 0) a$x = a$x + l
+    if (a$y < 0) a$y = a$y + l
+
+    return(a)
+}
+```
+## Diseño experimental
+
+
+### Condiciones computacionales
+Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
