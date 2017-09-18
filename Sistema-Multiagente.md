@@ -7,7 +7,7 @@ Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent sy
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes  recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
+En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología [\[4\]](#bibliograf%C3%ADa). Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR [\[5,6\]](#bibliograf%C3%ADa). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
 
 La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
 
@@ -19,7 +19,7 @@ donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agent
 
 ## Objetivo
 
-1. Identificar funcionalidades dentro del código base que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos de paralelización.
+1. Identificar funcionalidades dentro del código base [\[4\]](#bibliograf%C3%ADa) que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos de paralelización.
 2. Vacunar con probabilidad <img src="https://latex.codecogs.com/gif.latex?p_v"> a los agentes al momento de crearlos de tal forma que se encuentren desde el inicio en el estado **R**, por lo cual no podrán contagiarse ni propagar la infección.
 3. Estudiar el efecto de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación.
 
@@ -103,7 +103,7 @@ La **figura 2** compara el porcentaje de agentes infectados en cada período de 
 Para el experimento en exhaustivo, se definen los siguientes valores posibles para cada parámetro: <img src="https://latex.codecogs.com/gif.latex?n=50"/>, <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>. En este caso, se asume que se conoce para la infección la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Además se tiene <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/>, <img src="https://latex.codecogs.com/gif.latex?\ell=1.5"/> y <img src="https://latex.codecogs.com/gif.latex?r=0.10"/>. El método se ejecuta para cada combinación de valores de los  parámetros definidos, retornando el máximo porcentaje de agentes infectados en cada ejecución. Se realizan 10 reinicios independientes de la totalidad de las ejecuciones del método.
 
 ### Condiciones computacionales
-Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
+Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[7\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
 
 ## Resultados
 La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios independientes.
@@ -125,4 +125,4 @@ Basado en los resultados de la prueba empiríca se confirma la conclusión de qu
 4. S.E. Schaeffer. Práctica 6: Sistema multiagente, <i>R paralelo: simulación & análisis de datos</i>, [\[url\]](http://elisa.dyndns-web.com/teaching/comp/par/p6.html).
 5. W.O. Kermack, A.G. McKendrick. A Contribution to the Mathematical Theory of Epidemics. <i>Proceedings of the Royal Society A</i>. 115(772): 700–721, Agosto, 1927, [\[doi\]](http://doi.org/10.1098/rspa.1927.0118).
 6. H.W. Hethcote, Three Basic Epidemiological Models. En <i>Applied Mathematical Ecology</i>, Springer, 1989, [\[doi\]](http://doi.org/10.1007/978-3-642-61317-3_5). 
-6. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/doParallel/doParallel.pdf).
+7. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/doParallel/doParallel.pdf).
