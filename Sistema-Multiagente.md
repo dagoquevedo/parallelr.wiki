@@ -7,12 +7,12 @@ Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent sy
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados (conocido como el modelo SIR). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes  recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **I**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
+En esta práctica se implementa un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de los tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados, esto es conocido como el modelo SIR. El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes  recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **S**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
 
 La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
 
 <p align="center">
-<a href="https://www.codecogs.com/eqnedit.php?latex=p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." title="p_c=\left\{\begin{matrix} 0, & \textrm{si } d(i,j)\geq r,\\ \frac{r-d}{r}, & \textrm{en otro caso}, \end{matrix}\right." /></a>
+<img src="https://latex.codecogs.com/gif.latex?p_c=\left\{\begin{matrix}&space;0,&space;&&space;\textrm{si&space;}&space;d(i,j)\geq&space;r,\\&space;\frac{r-d}{r},&space;&&space;\textrm{en&space;otro&space;caso},&space;\end{matrix}\right." />
 </p>
 
 donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agentes tendrán coordenadas <img src="https://latex.codecogs.com/gif.latex?x"> y <img src="https://latex.codecogs.com/gif.latex?y">, una dirección y una velocidad, expresadas en términos de <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/>. Los agentes se posicionan uniformemente al azar en un **torus** formado por doblar un rectángulo de <img src="https://latex.codecogs.com/gif.latex?\ell&space;\times&space;\ell"/>, visualizando en todo momento el rectángulo en dos dimensiones.
@@ -35,9 +35,10 @@ initialization = function(pi, pv) {
         e = "I"
     }
     
-    agent = data.frame( x  = runif(1, 0, l), y  = runif(1, 0, l),
-                        dx = runif(1,-v, v), dy = runif(1,-v, v),
-                        state = e)
+    agent = data.frame( x  = runif(1, 0, l), 
+                        y  = runif(1, 0, l),
+                        dx = runif(1,-v, v), 
+                        dy = runif(1,-v, v), state = e)
     return(agent)
 }
 ```
@@ -85,30 +86,32 @@ infections = function(i, pr) {
 La invocación paralela de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en este [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
 
 ## Diseño experimental
-El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las siguientes figuras:
+El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las imagenes siguientes, donde la **figura 1** despliega una animación con cada período de la simulación. Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?t">, lo hace tambien el número de agentes infectados e inmunizados; este comportamiento es dependiente principalmente de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v">.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="75%" height="60%"/><br>
 <b>Figura 2.</b> Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
 </p>
+
+La **figura 2** compara el porcentaje de agentes infectados en cada período de la simulación. Se observa como la infección alcanza un máximo de propagación seguido de una disminución, debido a la probabilidad de recuperación dada por <img src="https://latex.codecogs.com/gif.latex?p_r">.
+
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_2.png" width="75%" height="60%"/><br>
 <b>Figura 3.</b> Número de agentes infectados en cada período de la simulación.
 </p>
 
-Para el experimento en exhaustivo se definen los siguientes valores para los parámetros: <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de 0.05, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de 0.05. En este caso, asumimos  como constante la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Se realizan 10 reinicios independientes del método.
+Para el experimento en exhaustivo, se definen los siguientes valores posibles para cada parámetro: <img src="https://latex.codecogs.com/gif.latex?n=50"/>, <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de <img src="https://latex.codecogs.com/gif.latex?0.05"/>. En este caso, asumimos como constante la probabilidad <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Además se tiene <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/>, <img src="https://latex.codecogs.com/gif.latex?\ell=1.5"/> y <img src="https://latex.codecogs.com/gif.latex?r=0.10"/>. El método se ejecuta para cada combinación de valores de los  parámetros definidos, retornando el máximo porcentaje de agentes infectados en cada ejecución. Se realizan 10 reinicios independientes de la totalidad de las ejecuciones del método.
 
 ### Condiciones computacionales
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
 
 ## Resultados
+La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="75%" height="60%"/><br>
 <b>Figura 4.</b> Efecto de las probabilidades de vacunación e infección inicial en la propagación de la infección.
 </p>
-
-
 
 ## Conclusiones
 
