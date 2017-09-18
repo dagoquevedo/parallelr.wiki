@@ -93,17 +93,17 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 ## Resultados
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="60%" height="60%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="70%" height="60%"/><br>
 <b>Figura 2.</b> Simulación de una infección.
 </p>
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_2.png" width="60%" height="60%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_2.png" width="70%" height="60%"/><br>
 <b>Figura 2.</b> Simulación de una infección.
 </p>
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="60%" height="60%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="70%" height="60%"/><br>
 <b>Figura 2.</b> Simulación de una infección.
 </p>
 
