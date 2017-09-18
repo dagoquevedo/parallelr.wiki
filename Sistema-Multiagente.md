@@ -120,7 +120,7 @@ Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif
 1. J. Béjar. Sistemas multiagentes. <i>Notas de curso: Enginyeria del Coneixement i Sistemes Distribuïts Intel.ligents</i>, Universitat Politècnica de Catalunya, 2016, [\[url\]](http://www.cs.upc.edu/~bejar/ecsdi/Teoria/ECSDI02a-Agentes.pdf).
 2. M. Wooldridge. <i>An Introduction to Multiagent Systems</i>. John Wiley & Sons, 2002.
 3. L. Padgham, M. Winikoff. <i>Developing Intelligent Agent Systems</i>. John Wiley & Sons, 2004.
-4. S.E. Schaeffer. Práctica 6: Sistema multiagente, <i>R paralelo: simulación & análisis de datos</i>, [\[url\]](http://elisa.dyndns-web.com/teaching/comp/par/p6.html).
+4. S.E. Schaeffer. Práctica 6: Sistema multiagente. <i>R paralelo: simulación & análisis de datos</i>, [\[url\]](http://elisa.dyndns-web.com/teaching/comp/par/p6.html).
 5. W.O. Kermack, A.G. McKendrick. A Contribution to the Mathematical Theory of Epidemics. <i>Proceedings of the Royal Society A</i>. 115(772): 700–721, Agosto, 1927, [\[doi\]](http://doi.org/10.1098/rspa.1927.0118).
 6. H.W. Hethcote, Three Basic Epidemiological Models. En <i>Applied Mathematical Ecology</i>, Springer, 1989, [\[doi\]](http://doi.org/10.1007/978-3-642-61317-3_5). 
 7. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/doParallel/doParallel.pdf).
