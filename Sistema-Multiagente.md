@@ -91,7 +91,7 @@ El objetivo del experimento es estudiar que efecto tienen las probabilidades <im
 <b>Figura 2.</b> Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
 </p>
 
-La **figura 3** compara por período el porcentaje de agentes en cada uno de los estados. Se observa como después de alcanzarse el máximo en la propagación de la infección, le sigue una tendencia en la dismunición, a su vez que el número de agentes recuperados e inmunizados aumenta, este efecto en la simulación es ocasionado por la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"/>.
+La **figura 3** compara por período el porcentaje de agentes en cada uno de los estados. Se observa como después de alcanzarse el máximo en la propagación de la infección, le sigue una tendencia en su dismunición, a la vez que el número de agentes recuperados e inmunizados aumenta, este efecto en la simulación es ocasionado por la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"/>.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_2.png" width="75%" height="75%"/><br>
