@@ -7,7 +7,7 @@ Los **sistema multiagente** (MAS, por sus siglas en inglés de <i>multi-agent sy
 <b>Figura 1.</b> Sistema multiagente reactivo con estado interno.
 </p>
 
-En esta práctica se implementará un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados (conocido como el modelo SIR), el cual es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, Se asume que la infección produce inmunidad en los recuperados por lo que cada agente infectado tiene una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> de recuperarse y ya no volverse a infectar, por lo cual solamente los susceptibles podrán ser infectados en cada período <img src="https://latex.codecogs.com/gif.latex?t">.
+En esta práctica se implementará un sistema multiagente con aplicaciones en la epidemiología. Los agentes podrán estar en uno de tres estados: **S**usceptibles, **I**nfectados o **R**ecuperados (conocido como el modelo SIR). El modelo es definido por un número de agentes <img src="https://latex.codecogs.com/gif.latex?n">, una probabilidad de infección inicial <img src="https://latex.codecogs.com/gif.latex?p_i">, una probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"> y un número máximo de períodos a simular <img src="https://latex.codecogs.com/gif.latex?t_{\max}">. Se asume que la infección produce inmunidad en los agentes  recuperados por lo que ya no pueden volverse a infectar y solamente los agentes susceptibles (con estado **I**) podrán ser infectados en el período <img src="https://latex.codecogs.com/gif.latex?t">.
 
 La probabilidad de contagio <img src="https://latex.codecogs.com/gif.latex?p_c"> es proporcional a la distancia euclideana entre dos agentes <img src="https://latex.codecogs.com/gif.latex?d(i,j)"> definido de la siguiente manera
 
@@ -19,7 +19,7 @@ donde <img src="https://latex.codecogs.com/gif.latex?r"> es un umbral. Los agent
 
 ## Objetivo
 
-1. Identificar funcionalidades dentro del código base que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos.
+1. Identificar funcionalidades dentro del código base que puedan ser paralelizadas e implementar una versión con alguno de los paquetes conocidos de paralelización.
 2. Vacunar con probabilidad <img src="https://latex.codecogs.com/gif.latex?p_v"> a los agentes al momento de crearlos de tal forma que se encuentren desde el inicio en el estado **R**, por lo cual no podrán contagiarse ni propagar la infección.
 3. Estudiar el efecto de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación.
 
@@ -42,7 +42,7 @@ initialization = function(pi, pv) {
 }
 ```
 
-La siguiente funcionalidad que se identificó para su paralelización es la infección y movimiento de los agentes. Siguiendo el orden entre ambas funcionalidades, éstas se han embebido en la función `infections` definida a continuación.
+La siguiente funcionalidad que se identificó para su paralelización es la infección y movimiento de los agentes. Siguiendo el orden entre ambas funcionalidades, éstas se han embebido en la función `infections`, que se define como sigue:
 
 ```
 infections = function(i, pr) {
@@ -82,7 +82,7 @@ infections = function(i, pr) {
 }
 ```
 
-La invocación de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en el [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
+La invocación paralela de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en este [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
 
 ## Diseño experimental
 El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación. Para ello se definen los parámetros de la manera siguiente: <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de 0.05, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de 0.05. En este caso, asumimos  como constante la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Se realizan 10 reinicios independientes del método.
