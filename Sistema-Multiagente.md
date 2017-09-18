@@ -84,7 +84,7 @@ infections = function(i, pr) {
 La invocación paralela de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en este [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
 
 ## Diseño experimental
-El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las imagenes siguientes, donde la **figura 2** despliega la situación del entorno en cada período de la simulación. Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?t">, lo hace tambien el número de agentes infectados e inmunizados; este comportamiento es dependiente principalmente de las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v">.
+El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución del método se muestra en las imagenes siguientes, donde la **figura 2** despliega la situación del entorno en cada período de la simulación. Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?t">, lo hace tambien el número de agentes infectados e inmunizados.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_1.gif" width="60%" height="60%"/><br>
