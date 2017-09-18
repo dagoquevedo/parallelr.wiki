@@ -89,11 +89,11 @@ El objetivo del experimento es estudiar que efecto tienen las probabilidades <im
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="75%" height="60%"/><br>
-<b>Figura 2. </b>Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
+<b>Figura 2.</b> Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
 </p>
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_2.png" width="75%" height="60%"/><br>
-<b>Figura 3. </b>Número de agentes infectados en cada período de la simulación.
+<b>Figura 3.</b> Número de agentes infectados en cada período de la simulación.
 </p>
 
 Para el experimento en exhaustivo se definen los siguientes valores para los parámetros: <img src="https://latex.codecogs.com/gif.latex?p_i\in\[0.05,0.50\]"/>, discretizado en pasos de 0.05, <img src="https://latex.codecogs.com/gif.latex?p_v\in\[0.00,0.30\]"/>, discretizado en pasos de 0.05. En este caso, asumimos  como constante la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r=0.02"/>. Se realizan 10 reinicios independientes del método.
