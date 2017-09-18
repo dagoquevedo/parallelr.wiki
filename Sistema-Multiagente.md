@@ -105,7 +105,7 @@ Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Int
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="75%" height="60%"/><br>
-<b>Figura 2.</b> Simulación de una infección.
+<b>Figura 3. </b>Efecto de las probabilidades de vacunación e infección inicial en la propagación de la infección.
 </p>
 
 
