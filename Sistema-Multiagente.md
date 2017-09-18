@@ -106,12 +106,14 @@ Para el experimento en exhaustivo, se definen los siguientes valores posibles pa
 Se hace uso de una instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos, durante la experimentación el <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[4\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
 
 ## Resultados
-La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios.
+La **figura 4** muestra un mapa de calor como resultado del experimento, el cual expresa para cada combinación de probabilidades <img src="https://latex.codecogs.com/gif.latex?(p_i,p_v)"/> la media de los porcentajes máximos obtenidos durante los 10 reinicios independientes.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_3.png" width="75%" height="60%"/><br>
 <b>Figura 4.</b> Efecto de las probabilidades de vacunación e infección inicial en la propagación de la infección.
 </p>
+
+Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de infección tiende a decrecer; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> la propagación de la infección aumenta, esto es más evidente cuando <img src="https://latex.codecogs.com/gif.latex?p_v=0.00"/>, alcanzando la situción más crítica del escenario del experimento.
 
 ## Conclusiones
 
