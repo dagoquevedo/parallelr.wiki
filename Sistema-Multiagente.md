@@ -85,7 +85,7 @@ infections = function(i, pr) {
 La invocación paralela de cada función se realiza utilizando la función `foreach`. El detalle del código ajustado y utilizado en esta práctica puede ser consultado en este [repositorio](https://github.com/dagoquevedo/parallelr/tree/master/P6).
 
 ## Diseño experimental
-El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el porcentaje máximo de infectados durante la simulación. Un ejemplo de la ejecución de método se describe en las siguientes figuras:
+El objetivo del experimento es estudiar que efecto tienen las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"> y <img src="https://latex.codecogs.com/gif.latex?p_v"> en el máximo porcentaje de infectados durante la simulación. Un ejemplo de la ejecución de método se describe en las siguientes figuras:
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/test/P6_1.gif" width="75%" height="60%"/><br>
