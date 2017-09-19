@@ -132,7 +132,7 @@ La **figura 5** muestra un mapa de calor que expresa para cada combinación de p
 A primera vista no se logra apreciar un efecto relevante de <img src="https://latex.codecogs.com/gif.latex?p_v"/> el período donde ocurre el máximo porcentaje de infección; con la finalidad de tener una mayor claridad de este análisis se procede a gráfica sólo en función de <img src="https://latex.codecogs.com/gif.latex?p_i"/>.
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_5.png" width="70%" height="70%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_5.png" width="75%" height="75%"/><br>
 <b>Figura 6.</b> Efecto de la probabilidad de infección inicial en el período donde ocurre el máximo porcentaje de agentes infectados.
 </p>
 
