@@ -91,7 +91,7 @@ El objetivo del experimento es estudiar que efecto tienen las probabilidades <im
 <b>Figura 2.</b> Simulación de la propagación de la infección con <img src="https://latex.codecogs.com/gif.latex?t_{\max}=100"/> y <img src="https://latex.codecogs.com/gif.latex?n=50"/>.
 </p>
 
-La **figura 3** compara por período el porcentaje de agentes en cada uno de los estados. Se observa como después de alcanzarse el máximo en la propagación de la infección, le sigue una tendencia en su dismunición, a la vez que el número de agentes recuperados e inmunizados aumenta, este efecto en la simulación es ocasionado por la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"/>.
+La **figura 3** compara por período el porcentaje de agentes en cada uno de los estados. Se aprecia como después de alcanzarse el máximo en la propagación de la infección, le sigue una tendencia en su dismunición, a la vez que el número de agentes recuperados e inmunizados aumenta; este efecto en la simulación es ocasionado por la probabilidad de recuperación <img src="https://latex.codecogs.com/gif.latex?p_r"/>.
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P6/img/P6_2.png" width="75%" height="75%"/><br>
@@ -114,7 +114,8 @@ La **figura 4** muestra un mapa de calor como resultado del experimento, el cual
 Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados tiende a decrecer; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> este valor aumenta. El comportamiento es más evidente cuando <img src="https://latex.codecogs.com/gif.latex?p_v=0.00"/>, alcanzando la situción más crítica del escenario del experimento.
 
 ## Conclusiones
-* Basado en los resultados de la prueba empiríca se confirma que las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección. Cuando el movimiento de las probabilidades sea: incrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados **decrece**. Por el contrario si se incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> el máximo porcentaje de agentes infectados **incrementa**.
+
+* Las probabilidades <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección. Cuando el movimiento de las probabilidades sea: incrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados **decrece**. Por el contrario si se incrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> el máximo porcentaje de agentes infectados **incrementa**.
 
 #### Bibliografía
 1. J. Béjar. Sistemas multiagentes. <i>Notas de curso: Enginyeria del Coneixement i Sistemes Distribuïts Intel.ligents</i>, Universitat Politècnica de Catalunya, 2016, [\[url\]](http://www.cs.upc.edu/~bejar/ecsdi/Teoria/ECSDI02a-Agentes.pdf).
