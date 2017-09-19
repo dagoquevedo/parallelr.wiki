@@ -127,7 +127,7 @@ La **figura 5** muestra un mapa de calor que expresa para cada combinación de p
 
 Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados tiende a ocurrir en períodos más tempranos; por el contrario al decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje tiende a ocurrir en períodos más tardíos. El **cuadro 1** se muestra el resultado de la prueba estadística de Kruskal-Wallis con un nivel de significancia de <img src="https://latex.codecogs.com/gif.latex?\alpha=5\%"/>.
 
-<caption><b>Cuadro 1.</b> Resultados de la prueba de Kruskal-Wallis</caption>
+<caption><b>Cuadro 1.</b> Resultados de la prueba de Kruskal-Wallis.</caption>
 
 | Hipótesis | <img src="https://latex.codecogs.com/gif.latex?p"/>-valor |
 |:---------:|:--------:|
@@ -136,13 +136,15 @@ Se observa como a medida que incrementa <img src="https://latex.codecogs.com/gif
 |<img src="https://latex.codecogs.com/gif.latex?H_3"/>|<img src="https://latex.codecogs.com/gif.latex?2.2&space;\times&space;10^{-16}"/>|
 |<img src="https://latex.codecogs.com/gif.latex?H_4"/>|<img src="https://latex.codecogs.com/gif.latex?0.58794538"/>|
 
-Los resultados muestran que <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo en el porcentaje máximo de agentes infectados. En el caso del período donde ocurre el máximo porcentaje de agentes infectados, se confirma que sólo <img src="https://latex.codecogs.com/gif.latex?p_i"/> tiene un efecto en este valor, y no así <img src="https://latex.codecogs.com/gif.latex?p_v"/>, cuyo <img src="https://latex.codecogs.com/gif.latex?p"/>-valor resulto ser mayor al nivel de significancia.
+Los resultados muestran que <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo en el porcentaje máximo de agentes infectados. En el caso del período donde ocurre el máximo porcentaje de agentes infectados, se confirma que sólo <img src="https://latex.codecogs.com/gif.latex?p_i"/> tiene un efecto en este valor, y no así <img src="https://latex.codecogs.com/gif.latex?p_v"/>, cuyo <img src="https://latex.codecogs.com/gif.latex?p"/>-valor resulto ser mayor al nivel de significancia. Lo anterior es consistente con el análisis gráfico discutido en la **figura 4** y **figura 5**. 
 
 ## Conclusiones
 
+A partir de la evidencia empírica y estadística mostrada en la sección de [Resultados](#resultados), se puede concluir lo siguiente:
+
 * <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tienen un efecto significativo sobre la propagación de una infección. Cuando se incrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> el máximo porcentaje de agentes infectados **decrece**. Por el contrario si se incrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> el valor se **incrementa**.
 
-* <img src="https://latex.codecogs.com/gif.latex?p_i"/> y <img src="https://latex.codecogs.com/gif.latex?p_v"/> tiene un efecto sobre el período donde ocurre la máxima propagación de la infección. Esto es, si se incrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> y decrementa <img src="https://latex.codecogs.com/gif.latex?p_v"/> la máxima propagación ocurre en períodos más tempranos; por el contrario al incrementar <img src="https://latex.codecogs.com/gif.latex?p_v"/> y decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> este máximo ocurre en períodos más tardíos. Esto tiene perfecto sentido debido a que a un mayor número de agentes infectados en la etapa inicial, la infección hacia agentes susceptibles ocurre de manera más ágil.
+* <img src="https://latex.codecogs.com/gif.latex?p_i"/> tiene un efecto significante sobre el período donde ocurre la máxima propagación de la infección. Esto es, si se incrementa <img src="https://latex.codecogs.com/gif.latex?p_i"/> la máxima propagación de la infección ocurre en períodos más tempranos; por el contrario al decrementar <img src="https://latex.codecogs.com/gif.latex?p_i"/> este máximo ocurre en períodos más tardíos. Esto tiene perfecto sentido debido a que a un mayor número de agentes infectados en la etapa inicial, la infección hacia agentes susceptibles ocurre de manera más ágil.
 
 
 #### Bibliografía
