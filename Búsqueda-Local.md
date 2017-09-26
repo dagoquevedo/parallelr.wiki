@@ -14,7 +14,11 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 <a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100." title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
 </p>
 
-2. Implementar el algoritmo de búsqueda local de **recocido simulado** para máximizar la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/> y realizar un diseño experimental para examinar los efectos del valor inicial de la temperatura <img src="https://latex.codecogs.com/gif.latex?T"> y el valor de reducción de la temperatura <img src="https://latex.codecogs.com/gif.latex?\xi"> en la calidad de la solución. Una solución es seleccionada si <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x}')>g(\boldsymbol{x})"/> la probabilidad de selección es <img src="https://latex.codecogs.com/gif.latex?P(\boldsymbol{x},\boldsymbol{x}',T)=1"/>
+2. Implementar el algoritmo de búsqueda local de **recocido simulado** para máximizar la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/> y realizar un diseño experimental para examinar los efectos del valor inicial de la temperatura <img src="https://latex.codecogs.com/gif.latex?T"> y el valor de reducción de la temperatura <img src="https://latex.codecogs.com/gif.latex?\xi"> en la calidad de la solución. En este método, si <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x}')>g(\boldsymbol{x})"/> entonces la probabilidad de selección es <img src="https://latex.codecogs.com/gif.latex?P(\boldsymbol{x},\boldsymbol{x}',T)=1"/>, en caso contrario:
+
+<p align="center">
+<img src="https://latex.codecogs.com/gif.latex?P(\boldsymbol{x}',\boldsymbol{x},T)=\exp(-(g(\boldsymbol{x})-g(\boldsymbol{x}'))/T)."/>  
+</p>
 
 ## Implementación y diseño experimental
 
