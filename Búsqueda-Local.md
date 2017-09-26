@@ -19,13 +19,13 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 </p>
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_1.gif" width="50%" height="50%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_1.gif" width="60%" height="60%"/><br>
 <b>Figura 2.</b> Iteraciones de la búsqueda local para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
 </p>
 
 
 <p align="center">
-<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_1.gif" width="50%" height="50%"/><br>
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_1.gif" width="60%" height="60%"/><br>
 <b>Figura 3.</b> Iteraciones del recocido simulado para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
 </p>
 
