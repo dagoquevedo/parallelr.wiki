@@ -4,7 +4,7 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 
 ## Objetivos
 
-1. Desarrollar una búsqueda local para máximizar una función bidimensional, e implementar una visualización de cómo procede la búsqueda en una gráfica de proyección plana [\[2\]](#bibliograf%C3%ADa). La función a maximizar <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, donde <img src="https://latex.codecogs.com/gif.latex?\boldsymbol{x}\in\mathbb{R}^2"/>, definida como:
+1. Desarrollar una búsqueda local para máximizar una función bidimensional, e implementar una visualización de cómo procede la búsqueda en una gráfica de proyección plana [\[2\]](#bibliograf%C3%ADa). La función a maximizar <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, donde <img src="https://latex.codecogs.com/gif.latex?\boldsymbol{x}\in\mathbb{R}^2"/> y <img src="https://latex.codecogs.com/gif.latex?-6\leq&space;g(\boldsymbol{x})\leq&space;5">, es definida como:
 
 <p align="center">
 <a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100." title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
@@ -16,23 +16,29 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 
 1. El movimiento que se ha implementado para la búsqueda local de la maximización de <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/>, consiste en realizar dos movimientos aleatorios <img src="https://latex.codecogs.com/gif.latex?\inline&space;\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\inline&space;\Delta&space;y"> cuyas combinaciones posibles generan cuatro movimientos para las coordenadas <img src="https://latex.codecogs.com/gif.latex?x"/> y <img src="https://latex.codecogs.com/gif.latex?y"/>.
 
-2. Para el experimento de la ejecución del algoritmo de búsqueda **recocido simulado**, se establece ejecutarlo con distintos valores para el máximo de iteraciones, es decir <img src="https://latex.codecogs.com/gif.latex?\inline&space;t_{\max}\in\left&space;\{&space;10,10^2,10^3,10^4&space;\right&space;\}"/> y <img src="https://latex.codecogs.com/gif.latex?\inline&space;\xi\in\left&space;\{&space;0.545,0.995&space;\right&space;\}"/> con una discretización de <img src="https://latex.codecogs.com/gif.latex?\inline&space;0.15"/>. Establecemos que <img src="https://latex.codecogs.com/gif.latex?T=t_{\max}"/>. Se realizan 50 replicas para cada combinación de parámetros.
+2. Para el diseño experimental del algoritmo de búsqueda de **recocido simulado**, se establece ejecutarlo con distintos valores para el máximo de iteraciones, es decir <img src="https://latex.codecogs.com/gif.latex?\inline&space;t_{\max}\in\left&space;\{&space;10,10^2,10^3,10^4&space;\right&space;\}"/> y <img src="https://latex.codecogs.com/gif.latex?\inline&space;\xi\in\left&space;\{&space;0.545,0.995&space;\right&space;\}"/> con una discretización de <img src="https://latex.codecogs.com/gif.latex?\inline&space;0.15"/>. Establecemos que <img src="https://latex.codecogs.com/gif.latex?T=t_{\max}"/>. Se realizan 50 replicas para cada combinación de los parámetros definidos. Tomando como referencia el valor máximo posible, es decir <img src="https://latex.codecogs.com/gif.latex?g_{\max}=1.301250"/> y valor <img src="https://latex.codecogs.com/gif.latex?g"/> estimado por el método, se calcula la desviación relativa (gap %) de la manera siguiente:
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=\mathrm{gap&space;\%}=\frac{\left&space;|&space;g-g_{\max}&space;\right&space;|}{g_{\max}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mathrm{gap&space;\%}=\frac{\left&space;|&space;g-g_{\max}&space;\right&space;|}{g_{\max}}." title="\mathrm{gap \%}=\frac{\left | g-g_{\max} \right |}{g_{\max}}" /></a>
+</p>
 
 ### Condiciones computacionales
 Instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. El <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[3\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
 
 ## Resultados
-<img src="https://latex.codecogs.com/gif.latex?t_{\max}\in\left&space;\{&space;10,10^2,10^3,10^4&space;\right&space;\}"/>
+La **figura 1** muestra la función <img src="https://latex.codecogs.com/gif.latex?\inline&g(\boldsymbol{x})"> graficada en tres dimensiones, se observa cómo los valores extremos de la función son los que alcanzan los máximos valores de la superficie.
+
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_2.gif" width="75%" height="75%"/><br>
 <b>Figura 1.</b> Superficie en tres dimensiones de la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">.
 </p>
 
+La **figura 2** refleja una ejecución de la **búsqueda local** para máximizar la función <img src="https://latex.codecogs.com/gif.latex?\inline&g(\boldsymbol{x})"> y expresada de forma plana, se observa cómo al incrementar <img src="https://latex.codecogs.com/gif.latex?t_{\max}">, los valores estimados tienden a concentrarse en los puntos extremos, reduciendo el valor de gap %.
+
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_1.gif" width="60%" height="60%"/><br>
 <b>Figura 2.</b> Iteraciones de la búsqueda local para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">.
 </p>
-
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_1.gif" width="60%" height="60%"/><br>
