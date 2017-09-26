@@ -1,0 +1,38 @@
+## Introducción
+
+La **búsqueda local** es un método de optimización heurística que retorna un óptimo local, el cual inicia desde una solución inicial <img src="https://latex.codecogs.com/gif.latex?x">, y durante cada iteración aplica una transformación a la solución concurrente <img src="https://latex.codecogs.com/gif.latex?x"> generando un vecindario <img src="https://latex.codecogs.com/gif.latex?N(x)">, el mejor elemento evaluado se denota como <img src="https://latex.codecogs.com/gif.latex?x'">, si <img src="https://latex.codecogs.com/gif.latex?f(x')"> mejora a <img src="https://latex.codecogs.com/gif.latex?f(x)">, entonces <img src="https://latex.codecogs.com/gif.latex?x=x'">. El método se detiene cual el número máximo de iteraciones es alcanzado. En esta práctica se implementarán métodos de de optimización heurística sencilla para encontrar máximos locales de funciones, tomando los ejemplos propuestos por Womersley [1].
+
+## Objetivos
+
+1. Desarrollar una búsqueda local para máximizar una función bidimensional, e implementar una visualización de cómo procede la búsqueda en una gráfica de proyección plana. La función a maximizar <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, donde <img src="https://latex.codecogs.com/gif.latex?\boldsymbol{x}\in\mathbb{R}^2">, se define como:
+
+<p align="center">
+<a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
+</p>
+
+
+## Resultados
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_2.gif" width="75%" height="75%"/><br>
+<b>Figura 1.</b> Superficie en tres dimensiones de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+</p>
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_1.gif" width="50%" height="50%"/><br>
+<b>Figura 2.</b> Iteraciones de la búsqueda local para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+</p>
+
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_1.gif" width="50%" height="50%"/><br>
+<b>Figura 3.</b> Iteraciones del recocido simulado para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+</p>
+
+<p align="center">
+<img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_3.png" width="95%" height="95%"/><br>
+<b>Figura 4.</b> Comparación por período del porcentaje de agentes en cada estado.
+</p>
+
+
+ 
