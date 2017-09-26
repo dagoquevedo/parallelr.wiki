@@ -10,13 +10,13 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 <a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100." title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
 </p>
 
-2. Implementar el algoritmo de búsqueda local de **recocido simulado** para máximizar la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/> y realizar un diseño experimental para examinar los efectos del valor inicial de la temperatura <img src="https://latex.codecogs.com/gif.latex?T"> y el valor de reducción de la temperatura <img src="https://latex.codecogs.com/gif.latex?\xi"> en la calidad de la solución.
+2. Implementar el algoritmo de búsqueda local de **recocido simulado** para máximizar la función ![f1] y realizar un diseño experimental para examinar los efectos del valor inicial de la temperatura <img src="https://latex.codecogs.com/gif.latex?T"> y el valor de reducción de la temperatura <img src="https://latex.codecogs.com/gif.latex?\xi"> en la calidad de la solución.
 
 ## Implementación y diseño experimental
 
 1. El movimiento que se ha implementado para la búsqueda local de la maximización de <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/>, consiste en realizar dos movimientos aleatorios <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;y"> cuyas combinaciones posibles generan cuatro movimientos para las coordenadas <img src="https://latex.codecogs.com/gif.latex?x"/> y <img src="https://latex.codecogs.com/gif.latex?y"/>.
 
-2. Para el experimento de la ejecución del algoritmo de búsqueda **recocido simulado**, se establece ejecutarlo con distintos valores para el máximo de iteraciones, es decir <img src="https://latex.codecogs.com/gif.latex?t_{\max}\in\left&space;\{&space;10,10^2,10^3,10^4&space;\right&space;\}"/> y <img src="https://latex.codecogs.com/gif.latex?\xi\in\left&space;\{&space;0.545,0.995&space;\right&space;\}"/> con un incremento de 0.15. Establecemos que <img src="https://latex.codecogs.com/gif.latex?T=t_{\max}"/>. Se realizan 50 replicas para cada combinación de parámetros.
+2. Para el experimento de la ejecución del algoritmo de búsqueda **recocido simulado**, se establece ejecutarlo con distintos valores para el máximo de iteraciones, es decir ![f1]
 
 ### Condiciones computacionales
 Instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. El <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[3\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
@@ -49,3 +49,4 @@ Instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7
 1. R. Womersley. Local and Global Optimization: Formulation, Methods and Applications. <i>School of Mathematics & Statistics</i>, University of New South Wales, 2008, [\[url\]](http://web.maths.unsw.edu.au/~rsw/lgopt.pdf).
 3. S.E. Schaeffer. Práctica 7: Búsqueda local. <i>R paralelo: simulación & análisis de datos</i>, [\[url\]](http://elisa.dyndns-web.com/teaching/comp/par/p7.html).
 4. R. Calaway, S. Weston, D. Tenenbaum. Foreach Parallel Adaptor for the 'parallel' Package. <i>R Package</i>, [\[url\]](https://cran.r-project.org/web/packages/doParallel/doParallel.pdf).
+
