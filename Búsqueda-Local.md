@@ -4,34 +4,35 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 
 ## Objetivos
 
-1. Desarrollar una búsqueda local para máximizar una función bidimensional, e implementar una visualización de cómo procede la búsqueda en una gráfica de proyección plana. La función a maximizar <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, donde <img src="https://latex.codecogs.com/gif.latex?\boldsymbol{x}\in\mathbb{R}^2">, se define como:
+1. Desarrollar una búsqueda local para máximizar una función bidimensional, e implementar una visualización de cómo procede la búsqueda en una gráfica de proyección plana. La función a maximizar <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, donde <img src="https://latex.codecogs.com/gif.latex?\boldsymbol{x}\in\mathbb{R}^2">, definida como:
 
 <p align="center">
-<a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100" target="_blank"><img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})&space;=&space;\left&space;(\sum_{2}^{i=1}(x_i&space;&plus;&space;0.5)^4-30x^2_i-20x_i&space;\right&space;)&space;/&space;100." title="g(\boldsymbol{x}) = \left (\sum_{2}^{i=1}(x_i + 0.5)^4-30x^2_i-20x_i \right ) / 100" /></a>
 </p>
 
+2. Implementar el algoritmo de búsqueda local de recocido simulado para máximizar la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"> y examinar los efectos del valor inicial de la temperatura <img src="https://latex.codecogs.com/gif.latex?T"> y el valor de reducción de la temperatura <img src="https://latex.codecogs.com/gif.latex?\xi"> en la calidad de la solución.
 
 ## Resultados
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_2.gif" width="75%" height="75%"/><br>
-<b>Figura 1.</b> Superficie en tres dimensiones de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+<b>Figura 1.</b> Superficie en tres dimensiones de la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">.
 </p>
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_A_1.gif" width="60%" height="60%"/><br>
-<b>Figura 2.</b> Iteraciones de la búsqueda local para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+<b>Figura 2.</b> Iteraciones de la búsqueda local para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">.
 </p>
 
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_1.gif" width="60%" height="60%"/><br>
-<b>Figura 3.</b> Iteraciones del recocido simulado para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(x,y)">.
+<b>Figura 3.</b> Iteraciones del recocido simulado para aproximar al máximo de la función <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">.
 </p>
 
 <p align="center">
 <img src="https://github.com/dagoquevedo/parallelr/blob/master/P7/img/P7_B_3.png" width="95%" height="95%"/><br>
-<b>Figura 4.</b> Comparación por período del porcentaje de agentes en cada estado.
+<b>Figura 4.</b> Efectos de los parámetros <img src="https://latex.codecogs.com/gif.latex?T"> y <img src="https://latex.codecogs.com/gif.latex?\xi"> en la óptimizacion usando recocido simulado.
 </p>
 
 
