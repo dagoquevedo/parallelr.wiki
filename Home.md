@@ -1,1 +1,1 @@
-Welcome to the parallelr wiki!a
+Welcome to the parallelr wiki!
