@@ -14,9 +14,11 @@ La **búsqueda local** es un método de optimización heurística que retorna un
 
 ## Implementación y diseño experimental
 
-1. El movimiento que se ha implementado para la búsqueda local de la maximización de <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})">, consiste en realizar dos movimientos aleatorios <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;y"> cuyas combinaciones posibles generan cuatro movimientos para las coordenadas <img src="https://latex.codecogs.com/gif.latex?x"> y <img src="https://latex.codecogs.com/gif.latex?y">.
+2. Establecemos que <img src="https://latex.codecogs.com/gif.latex?T=t_{\max}">
 
-2. Para el experimento de la ejecución del algoritmo de búsqueda **recocido simulado**, se establece ejecutarlo con distintos valores para el máximo de iteraciones, es decir <img src="https://latex.codecogs.com/gif.latex?t_{\max}\in\left&space;\{&space;10,10^2,10^3,10^4&space;\right&space;\}" title="t_{\max}\in\left \{ 10,10^2,10^3,10^4 \right \}" />
+1. El movimiento que se ha implementado para la búsqueda local de la maximización de <img src="https://latex.codecogs.com/gif.latex?g(\boldsymbol{x})"/>, consiste en realizar dos movimientos aleatorios <img src="https://latex.codecogs.com/gif.latex?\Delta&space;x"/> y <img src="https://latex.codecogs.com/gif.latex?\Delta&space;y"> cuyas combinaciones posibles generan cuatro movimientos para las coordenadas <img src="https://latex.codecogs.com/gif.latex?x"/> y <img src="https://latex.codecogs.com/gif.latex?y"/>.
+
+
 
 ### Condiciones computacionales
 Instancia SO Linux (Ubuntu 16.04) 64-bits, con procesador Intel (R) Core (TM) i7-5600U CPU @ 2.60 GHz y 12 GB de memoria RAM con 2 núcleos y 4 procesadores lógicos. El <i>cluster</i> hizo uso de 3 núcleos. La aplicación se ha codificado en R, haciendo uso del paquete `doParallel` [\[7\]](#bibliograf%C3%ADa) que incluye la función `foreach`.
